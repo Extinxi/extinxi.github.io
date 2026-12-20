@@ -106,17 +106,85 @@ def pill(status):
     return '<span class="pill pill-%s">%s</span>' % (esc(cls), esc(status))
 
 
+TAG_RE = re.compile(r"\s*\*\(([^)]+)\)\*")
+
+
+def tagged(text):
+    """Split a trailing *(tag)* marker off a string. Returns (clean_text, tag or None)."""
+    t = str(text)
+    m = TAG_RE.search(t)
+    if not m:
+        return t, None
+    clean = TAG_RE.sub("", t).strip()
+    return clean, m.group(1).strip()
+
+
+def tag_html(tag):
+    return '<span class="tag">%s</span>' % esc(tag) if tag else ""
+
+
+def mdt(text):
+    """Markdown with a trailing *(tag)* rendered as a small pill after the text."""
+    t = str(text)
+    m = TAG_RE.search(t)
+    if not m:
+        return md(t)
+    tag = m.group(1).strip()
+    before = t[:m.start()]
+    after = t[m.end():]
+    trail = after.strip()
+    if trail in (".", ""):
+        trail = ""
+    return md(before.rstrip()) + " " + tag_html(tag) + (md(trail) if trail else "")
+
+
+def split_chips(segment):
+    """'a, b, c and d' -> [a, b, c, d]; 'and' is split only in the last comma part."""
+    parts = [p.strip() for p in segment.split(",") if p.strip()]
+    if len(parts) > 1:
+        last = parts[-1]
+        bits = [b.strip() for b in re.split(r"\s+and\s+", last) if b.strip()]
+        parts = parts[:-1] + bits
+    return parts
+
+
+def skill_groups(details):
+    groups = []
+    for seg in str(details).split(";"):
+        clean, tag = tagged(seg)
+        chips = split_chips(clean)
+        if chips:
+            groups.append((chips, tag))
+    return groups
+
+
+def chip_list(groups):
+    out = []
+    for chips, tag in groups:
+        cls = "chip wip" if tag else "chip"
+        out.append("".join('<li class="%s">%s</li>' % (cls, md(c)) for c in chips))
+        if tag:
+            out.append('<li class="chip-tag">%s</li>' % tag_html(tag))
+    return '<ul class="chips">%s</ul>' % "".join(out)
+
+
+def when_html(dr):
+    return '<span class="when">%s</span>' % esc(dr) if dr else ""
+
+
 def main():
     cv = load_yaml(ROOT / "cv.yaml")["cv"]
     site = load_yaml(ROOT / "site.yaml") or {}
     secs = cv.get("sections") or {}
 
+    theme = str(site.get("theme") or "mono").strip().lower()
+    if theme not in ("mono", "riolu"):
+        theme = "mono"
+
     name = cv["name"] if ok(cv.get("name")) else "Curriculum vitae"
     headline = cv.get("headline") if ok(cv.get("headline")) else ""
     location = cv.get("location") if ok(cv.get("location")) else ""
     email = cv.get("email") if ok(cv.get("email")) else ""
-    today = date.today()
-    updated = "%d %s %d" % (today.day, MONTHS[today.month - 1], today.year)
 
     pdfs = sorted(glob.glob(str(ROOT / "rendercv_output" / "*_CV.pdf")))
     DIST.mkdir(parents=True, exist_ok=True)
@@ -125,16 +193,13 @@ def main():
     if has_pdf:
         shutil.copyfile(pdfs[0], DIST / "cv.pdf")
 
-    # links
-    gh_user = None
     links = []
     for sn in cv.get("social_networks") or []:
         if str(sn.get("network", "")).lower() == "github" and ok(sn.get("username")):
-            gh_user = sn["username"]
-            links.append(("GitHub", "https://github.com/%s" % gh_user))
+            links.append(("GitHub", "https://github.com/%s" % sn["username"], "ghost"))
     if email:
-        links.append(("Email", "mailto:%s" % email))
-    link_html = "".join('<a href="%s">%s</a>' % (esc(u), esc(t)) for t, u in links)
+        links.append((email, "mailto:%s" % email, "ghost"))
+    link_html = "".join('<a class="%s" href="%s">%s</a>' % (c, esc(u), esc(t)) for t, u, c in links)
     pdf_btn = '<a class="btn" href="cv.pdf" download>Download CV (PDF)</a>' if has_pdf else ""
 
     desc_src = plain(headline) if headline else name
@@ -142,7 +207,7 @@ def main():
     title = "%s | %s" % (name, plain(headline).split(".")[0][:70]) if headline else name
 
     head = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{esc(theme)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,118 +216,128 @@ def main():
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="profile">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
 <header class="top">
-<p class="kicker">cv / in progress</p>
 <h1>{esc(name)}</h1>
 {('<p class="headline">%s</p>' % md(headline)) if headline else ''}
+<div class="contact">
+<nav class="links" aria-label="Contact">{link_html}{pdf_btn}</nav>
 {('<p class="loc">%s</p>' % esc(location)) if location else ''}
-<nav class="links" aria-label="Links">{link_html}{pdf_btn}</nav>
-<p class="wip"><span class="dot" aria-hidden="true"></span><span>Work in progress. Last updated <time datetime="{today.isoformat()}">{updated}</time></span></p>
+</div>
 </header>
 <main id="main">
 """
 
     parts = []
 
-    # About
     about = paragraphs(find(secs, "profile", "about", "summary"))
     if about:
-        parts.append(section("about", "About", about))
+        parts.append(section("about", "About", '<div class="prose">%s</div>' % about))
 
-    # Now building
-    now_items = [n for n in site.get("now") or [] if ok(n.get("title"))]
-    if now_items:
-        cards = []
-        for n in now_items:
-            cards.append('<li><div class="row"><h3>%s</h3>%s</div>%s</li>' % (
-                md(n["title"]), pill(n.get("status", "in progress")) if ok(n.get("status")) else "",
-                ("<p>%s</p>" % md(n["text"])) if ok(n.get("text")) else ""))
-        parts.append(section("now", "Now building", '<ul class="now">%s</ul>' % "".join(cards)))
-
-    # Projects
+    # Projects (first one is featured)
     projs = [p for p in find(secs, "projects") if isinstance(p, dict) and ok(p.get("name"))]
+    now_items = [n for n in site.get("now") or [] if isinstance(n, dict) and ok(n.get("title")) and ok(n.get("text"))]
     if projs:
         cards = []
-        for p in projs:
+        for i, p in enumerate(projs):
+            full = str(p["name"])
+            if ", " in full:
+                main_n, sub_n = full.split(", ", 1)
+            else:
+                main_n, sub_n = full, ""
             dr = date_range(p)
-            cards.append('<article class="card"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
-                md(p["name"]), ('<span class="when">%s</span>' % esc(dr)) if dr else "",
-                ("<p>%s</p>" % md(p["summary"])) if ok(p.get("summary")) else "",
-                ul(p.get("highlights") or [])))
+            hl = [h for h in (p.get("highlights") or []) if ok(h)]
+            tiles = ""
+            if hl:
+                tiles = '<ul class="tiles">%s</ul>' % "".join(
+                    '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
+                    for k, h in enumerate(hl))
+            cur = ""
+            for n in now_items:
+                if str(n["title"]).strip().lower() in main_n.lower():
+                    cur = '<p class="current"><span class="label">Currently</span><span>%s</span></p>' % md(n["text"])
+                    break
+            cls = "project featured" if i == 0 else "project"
+            cards.append(
+                '<article class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s</article>' % (
+                    cls, md(main_n), when_html(dr),
+                    ('<p class="sub">%s</p>' % md(sub_n)) if sub_n else "",
+                    ("<p class=\"lead\">%s</p>" % mdt(p["summary"])) if ok(p.get("summary")) else "",
+                    tiles, cur))
         parts.append(section("projects", "Projects", "\n".join(cards)))
+
+    # Courses and certificates
+    courses = find(secs, "courses and certificates", "courses", "certificates")
+    cc = []
+    for c in courses:
+        if isinstance(c, dict) and ok(c.get("name")):
+            nm = str(c["name"])
+            kicker = ""
+            if ":" in nm:
+                kicker, nm = [x.strip() for x in nm.split(":", 1)]
+            cc.append('<li class="course">%s<h3>%s</h3>%s</li>' % (
+                ('<span class="kicker">%s</span>' % esc(kicker)) if kicker else "",
+                md(nm), ("<p>%s</p>" % mdt(c["summary"])) if ok(c.get("summary")) else ""))
+        elif isinstance(c, str) and ok(c):
+            cc.append('<li class="course"><h3>%s</h3></li>' % mdt(c))
+    if cc:
+        parts.append(section("courses", "Courses and certificates", '<ul class="courses">%s</ul>' % "".join(cc)))
 
     # Skills
     skills = [s for s in find(secs, "skills") if isinstance(s, dict) and ok(s.get("label")) and ok(s.get("details"))]
     if skills:
-        dl = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(s["label"]), md(s["details"])) for s in skills)
-        parts.append(section("skills", "Skills", '<dl class="skills">%s</dl>' % dl))
+        cards = []
+        for s in skills:
+            g = skill_groups(s["details"])
+            if g:
+                cards.append('<div class="skill"><h3>%s</h3>%s</div>' % (esc(s["label"]), chip_list(g)))
+        if cards:
+            parts.append(section("skills", "Skills", '<div class="skills">%s</div>' % "".join(cards)))
 
     # Education
     edu = [e for e in find(secs, "education") if isinstance(e, dict)]
-    if edu:
-        out = []
-        for e in edu:
-            inst = e.get("institution") if ok(e.get("institution")) else ""
-            area = e.get("area") if ok(e.get("area")) else ""
-            main_t = inst or area
-            if not main_t:
-                continue
-            sub = " · ".join(x for x in [area if inst else "", e.get("location") if ok(e.get("location")) else ""] if x)
-            dr = date_range(e)
-            out.append('<article class="card"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
-                md(main_t), ('<span class="when">%s</span>' % esc(dr)) if dr else "",
-                ('<p class="sub">%s</p>' % md(sub)) if sub else "", ul(e.get("highlights") or [])))
-        if out:
-            parts.append(section("education", "Education", "\n".join(out)))
-
-    # Experience
-    exp = find(secs, "experience")
-    exp_html = ""
-    for e in exp:
-        if isinstance(e, str):
-            if ok(e):
-                exp_html += "<p>%s</p>" % md(e)
-        elif isinstance(e, dict) and ok(e.get("company")):
-            dr = date_range(e)
-            exp_html += '<article class="card"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
-                md(e["company"]), ('<span class="when">%s</span>' % esc(dr)) if dr else "",
-                ('<p class="sub">%s</p>' % md(e["position"])) if ok(e.get("position")) else "",
-                ul(e.get("highlights") or []))
-    if exp_html:
-        parts.append(section("experience", "Experience", exp_html))
-
-    # Courses
-    courses = find(secs, "courses and certificates", "courses", "certificates")
-    c_html = ul([c for c in courses if isinstance(c, str)], "plain")
-    if c_html:
-        parts.append(section("courses", "Courses and certificates", c_html))
+    out = []
+    for e in edu:
+        inst = e.get("institution") if ok(e.get("institution")) else ""
+        area = e.get("area") if ok(e.get("area")) else ""
+        main_t = inst or area
+        if not main_t:
+            continue
+        sub = " · ".join(x for x in [area if inst else "", e.get("location") if ok(e.get("location")) else ""] if x)
+        dr = date_range(e)
+        out.append('<article class="card"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
+            md(main_t), when_html(dr),
+            ('<p class="sub">%s</p>' % md(sub)) if sub else "", ul(e.get("highlights") or [])))
+    if out:
+        parts.append(section("education", "Education", "\n".join(out)))
 
     # Roadmap
-    road = [r for r in site.get("roadmap") or [] if ok(r.get("step"))]
+    road = [r for r in site.get("roadmap") or [] if isinstance(r, dict) and ok(r.get("step"))]
     if road:
         items = []
         for r in road:
             st = r.get("status", "planned")
             cls = re.sub(r"[^a-z]+", "-", str(st).lower()).strip("-")
             items.append('<li class="step step-%s"><div class="row">%s%s</div><p>%s</p></li>' % (
-                esc(cls), ('<span class="when">%s</span>' % esc(r["when"])) if ok(r.get("when")) else "",
-                pill(st), md(r["step"])))
+                esc(cls), when_html(r["when"]) if ok(r.get("when")) else "",
+                pill(st) if ok(st) else "", md(r["step"])))
         parts.append(section("roadmap", "Roadmap", '<ol class="timeline">%s</ol>' % "".join(items)))
 
     foot = f"""</main>
 <footer>
 <p>Built from one YAML file &middot; <a href="{REPO_URL}">source on GitHub</a></p>
 </footer>
+</div>
 </body>
 </html>
 """
     (DIST / "index.html").write_text(head + "\n".join(parts) + "\n" + foot, encoding="utf-8")
-    print("Built %s (%d sections, pdf: %s)" % (DIST / "index.html", len(parts), "yes" if has_pdf else "no"))
+    print("Built %s (%d sections, theme: %s, pdf: %s)" % (DIST / "index.html", len(parts), theme, "yes" if has_pdf else "no"))
 
 
 if __name__ == "__main__":

@@ -15,14 +15,14 @@ cv:
       username: Extinxi
   sections:
     Profile:
-      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent setup that gives AI assistants long-term memory, routes work between models to keep costs down, and checks its own results. Looking for internships, apprenticeships and summer jobs in AI, software and IT."
+      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent setup that gives AI assistants long-term memory, routes work between models to keep costs down, and checks its own results. Open to internships, apprenticeships and summer jobs in AI, software and IT."
     Skills:
       - label: AI engineering
         details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex, MCP servers; tool calling, RAG and evaluation *(in progress)*"
       - label: Programming
         details: "Luau (strict typing); Python, SQL, HTML, CSS and TypeScript *(in progress)*"
       - label: Tools
-        details: "Git and GitHub, Obsidian, VS Code, Rojo, Roblox Studio, Blender (basics); Linux and networking *(in progress)*"
+        details: "Git and GitHub, Obsidian, VS Code, Rojo, Roblox Studio; Blender, Linux and networking *(in progress)*"
       - label: Languages
         details: Norwegian (native), English (fluent)
     Projects:
@@ -35,28 +35,25 @@ cv:
           - Plugin with 12 specialist agents and 30+ skills for research, planning, review, memory and security checks
           - Python runtime for dual-lead Claude/OpenAI runs, covered by 27 runtime tests and 14 tool tests
           - Custom Obsidian plugin (VESTIGIUM Universe) that shows each vault as an interactive galaxy
-      - name: Extinxi Kit, reusable Roblox modules
-        start_date: 2026-12
-        end_date: present
-        summary: Luau library built with Rojo, focused on security and data safety.
-        highlights:
-          - "Net: server-side checks on every remote call (types, ranges, rate limits), never trusting the client"
-          - "Data: session-locked saves that prevent duplication; Leaderboard: queued writes with retry and backoff"
-          - Unit tests for every module
+    Courses and Certificates:
+      - name: "Anthropic Academy: Building with the Claude API"
+        summary: API use, prompt engineering, tool use and evaluation *(in progress)*
+      - name: "Anthropic Academy: Claude Code in Action"
+        summary: Agentic coding workflows with Claude Code *(in progress)*
+      - name: "Anthropic Academy: Introduction to Model Context Protocol"
+        summary: Building and connecting MCP servers and tools *(in progress)*
+      - name: "Anthropic Academy: AI Fluency and Claude 101"
+        summary: Working with AI effectively, safely and honestly *(in progress)*
     Education:
-      - institution: Upper secondary school
+      - institution: Upper secondary school (current)
         area: Information Technology and Media Production (Vg1 IM)
         degree: Vg1
         start_date: 2026-08
-        end_date: 2027-06
+        end_date: present
         location: Norway
         highlights:
           - "Subjects: Concept Development and Programming, Technology Understanding, Production and Storytelling"
           - "Next: Vg2 Information Technology (from 2027)"
-    Experience:
-      - "*Open to internships, apprenticeships and summer jobs in IT, software and AI.*"
-    Courses and Certificates:
-      - "Anthropic Academy: Claude 101, AI Fluency, Building with the Claude API, Claude Code in Action, Introduction to MCP *(in progress)*"
 design:
   theme: engineeringresumes
   page:

@@ -1,7 +1,8 @@
 # Website-only parts (not on the 1-page PDF). Update "now" whenever focus changes.
+theme: mono
 now:
   - title: VESTIGIUM
-    text: "Model routing between AI agents to cut cost, combined with long-term memory, LLM orchestration and self-checking. Getting it ready to release for anyone to use with their own vaults and files."
+    text: "Preparing the public release: a clean version without my personal vaults, with setup docs and a license."
     status: in progress
 roadmap:
   - step: Vg1 Information Technology and Media Production
