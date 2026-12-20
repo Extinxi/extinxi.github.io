@@ -22,4 +22,4 @@ roadmap:
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
     when: goal
-    status: planned
+    status: goal

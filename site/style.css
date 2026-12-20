@@ -217,3 +217,7 @@ footer { margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid va
   main > section { margin-top: 1.4rem; }
   .top { padding-bottom: 0; }
 }
+
+.pill-goal { color: var(--accent); border-color: var(--accent); }
+.step-goal::before { background: var(--accent); border-color: var(--accent); }
+.step-goal p { color: var(--text); font-weight: 600; }
