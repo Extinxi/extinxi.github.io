@@ -20,7 +20,7 @@ cv:
       - label: AI engineering
         details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex, MCP servers; tool calling, RAG and evaluation *(in progress)*"
       - label: Programming
-        details: "Luau (strict typing); Python, SQL, HTML, CSS and TypeScript *(in progress)*"
+        details: "Luau (strict typing); Python, SQL, HTML, CSS, TypeScript and C++ *(in progress)*"
       - label: Tools
         details: "Git and GitHub, Obsidian, VS Code, Rojo, Roblox Studio; Blender, Linux and networking *(in progress)*"
       - label: Languages
