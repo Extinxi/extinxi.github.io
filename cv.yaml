@@ -46,14 +46,14 @@ cv:
         summary: Working with AI effectively, safely and honestly *(in progress)*
     Education:
       - institution: Upper secondary school (current)
-        area: Information Technology and Media Production (Vg1 IM)
-        degree: Vg1
+        area: Information Technology and Media Production
+        degree: Year 1
         start_date: 2026-08
         end_date: present
         location: Norway
         highlights:
           - "Subjects: Concept Development and Programming, Technology Understanding, Production and Storytelling"
-          - "Next: Vg2 Information Technology (from 2027)"
+          - "Next: year 2, Information Technology (from 2027)"
 design:
   theme: engineeringresumes
   page:

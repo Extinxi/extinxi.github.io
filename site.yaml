@@ -5,19 +5,19 @@ now:
     text: "Preparing the public release: a clean version without my personal vaults, with setup docs and a license."
     status: in progress
 roadmap:
-  - step: Vg1 Information Technology and Media Production
+  - step: "Upper secondary school, year 1: Information Technology and Media Production"
     when: 2026–27
     status: now
-  - step: Vg2 Information Technology
+  - step: "Upper secondary school, year 2: Information Technology"
     when: from 2027
     status: next
   - step: Military cyber/AI service or an IT apprenticeship, with real work practice
     when: from about 2028
     status: planned
-  - step: Top-up year (påbygg) to general study competence
+  - step: Higher vocational college, a two-year programme in software or AI
     when: later
     status: planned
-  - step: Bachelor in informatics or AI, then a master's in applied AI or informatics
+  - step: Bachelor-level degree in informatics or AI, then a master's in applied AI
     when: later
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
