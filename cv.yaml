@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Extinxi's CV. This file is the single source: it builds the PDF (RenderCV)
+# and the website (site/build.py reads it, plus site.yaml for the website-only
+# parts: Now Building and Roadmap). Edit here, nowhere else.
+# Written as the finished CV. Anything not done yet is tagged *(in progress)*.
+# Never add phone, home address or birth date: the repo and site are public.
+cv:
+  name: Extinxi
+  headline: AI engineer in training · multi-agent AI systems, LLM orchestration and cost control
+  location: Norway
+  email: extinxi@proton.me
+  website: https://extinxi.github.io/
+  social_networks:
+    - network: GitHub
+      username: Extinxi
+  sections:
+    Profile:
+      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent setup that gives AI assistants long-term memory, routes work between models to keep costs down, and checks its own results. Looking for internships, apprenticeships and summer jobs in AI, software and IT."
+    Skills:
+      - label: AI engineering
+        details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex, MCP servers; tool calling, RAG and evaluation *(in progress)*"
+      - label: Programming
+        details: "Luau (strict typing); Python, SQL, HTML, CSS and TypeScript *(in progress)*"
+      - label: Tools
+        details: "Git and GitHub, Obsidian, VS Code, Rojo, Roblox Studio, Blender (basics); Linux and networking *(in progress)*"
+      - label: Languages
+        details: Norwegian (native), English (fluent)
+    Projects:
+      - name: VESTIGIUM, a multi-agent AI system
+        start_date: 2026-11
+        end_date: present
+        summary: "A ready-made AI workspace: linked Obsidian vaults act as long-term memory for Claude and ChatGPT/Codex agents. To be released free for anyone to use with their own vaults and files *(in progress)*."
+        highlights:
+          - Model routing that lets a large model plan and review while lighter models do routine work, which keeps token costs down
+          - Plugin with 12 specialist agents and 30+ skills for research, planning, review, memory and security checks
+          - Python runtime for dual-lead Claude/OpenAI runs, covered by 27 runtime tests and 14 tool tests
+          - Custom Obsidian plugin (VESTIGIUM Universe) that shows each vault as an interactive galaxy
+      - name: Extinxi Kit, reusable Roblox modules
+        start_date: 2026-12
+        end_date: present
+        summary: Luau library built with Rojo, focused on security and data safety.
+        highlights:
+          - "Net: server-side checks on every remote call (types, ranges, rate limits), never trusting the client"
+          - "Data: session-locked saves that prevent duplication; Leaderboard: queued writes with retry and backoff"
+          - Unit tests for every module
+    Education:
+      - institution: Upper secondary school
+        area: Information Technology and Media Production (Vg1 IM)
+        degree: Vg1
+        start_date: 2026-08
+        end_date: 2027-06
+        location: Norway
+        highlights:
+          - "Subjects: Concept Development and Programming, Technology Understanding, Production and Storytelling"
+          - "Next: Vg2 Information Technology (from 2027)"
+    Experience:
+      - "*Open to internships, apprenticeships and summer jobs in IT, software and AI.*"
+    Courses and Certificates:
+      - "Anthropic Academy: Claude 101, AI Fluency, Building with the Claude API, Claude Code in Action, Introduction to MCP *(in progress)*"
+design:
+  theme: engineeringresumes
+  page:
+    size: a4
+    top_margin: 1.5cm
+    bottom_margin: 1.5cm
+    left_margin: 1.7cm
+    right_margin: 1.7cm
+  header:
+    space_below_name: 0.4cm
+    space_below_headline: 0.4cm
+    space_below_connections: 0.4cm

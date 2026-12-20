@@ -1,0 +1,5 @@
+rendercv_output/
+site/dist/
+__pycache__/
+*.pdf
+profile-README.md

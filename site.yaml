@@ -1,0 +1,21 @@
+# Website-only parts (not on the 1-page PDF). Update "now" whenever focus changes.
+now:
+  - title: VESTIGIUM
+    text: "Model routing between AI agents to cut cost, combined with long-term memory, LLM orchestration and self-checking. Getting it ready to release for anyone to use with their own vaults and files."
+    status: in progress
+roadmap:
+  - step: Vg1 Information Technology and Media Production
+    when: 2026–27
+    status: now
+  - step: Vg2 Information Technology
+    when: from 2027
+    status: next
+  - step: Military cyber/AI service or an IT apprenticeship, with real work practice
+    when: from about 2028
+    status: planned
+  - step: Top-up year (påbygg) to general study competence
+    when: later
+    status: planned
+  - step: Bachelor in informatics or AI, then a master's in applied AI or informatics, aiming for AI engineering
+    when: later
+    status: planned
