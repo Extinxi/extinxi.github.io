@@ -17,6 +17,9 @@ roadmap:
   - step: Top-up year (påbygg) to general study competence
     when: later
     status: planned
-  - step: Bachelor in informatics or AI, then a master's in applied AI or informatics, aiming for AI engineering
+  - step: Bachelor in informatics or AI, then a master's in applied AI or informatics
     when: later
+    status: planned
+  - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
+    when: goal
     status: planned
