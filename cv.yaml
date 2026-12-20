@@ -29,7 +29,7 @@ cv:
       - name: VESTIGIUM, a multi-agent AI system
         start_date: 2026-11
         end_date: present
-        summary: "A ready-made AI workspace: linked Obsidian vaults act as long-term memory for Claude and ChatGPT/Codex agents. To be released free for anyone to use with their own vaults and files *(in progress)*."
+        summary: "A ready-made AI workspace: linked Obsidian vaults act as long-term memory for Claude and ChatGPT/Codex agents. Free for anyone to use with their own vaults and files: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)."
         highlights:
           - Model routing that lets a large model plan and review while lighter models do routine work, which keeps token costs down
           - Plugin with 12 specialist agents and 30+ skills for research, planning, review, memory and security checks

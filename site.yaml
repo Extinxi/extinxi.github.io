@@ -2,7 +2,7 @@
 theme: mono
 now:
   - title: VESTIGIUM
-    text: "Preparing the public release: a clean version without my personal vaults, with setup docs and a license."
+    text: "Now public on GitHub for anyone to use with their own vaults. I keep improving it as I use it every day."
     status: in progress
 roadmap:
   - step: "Upper secondary school, year 1: Information Technology and Media Production"
