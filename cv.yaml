@@ -32,7 +32,7 @@ cv:
         summary: "A ready-made AI workspace: linked Obsidian vaults act as long-term memory for Claude and ChatGPT/Codex agents. Free for anyone to use with their own vaults and files: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)."
         highlights:
           - Model routing that lets a large model plan and review while lighter models do routine work, which keeps token costs down
-          - Plugin with 12 specialist agents and 30+ skills for research, planning, review, memory and security checks
+          - Plugin with 12 specialist agents and 30+ skills for research, planning, review, memory and security checks, also shipped as four standalone skill packs
           - Python runtime for dual-lead Claude/OpenAI runs, covered by 27 runtime tests and 14 tool tests
           - Custom Obsidian plugin (VESTIGIUM Universe) that shows each vault as an interactive galaxy
     Courses and Certificates:
