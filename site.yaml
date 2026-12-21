@@ -1,9 +1,6 @@
 # Website-only parts (not on the 1-page PDF). Update "now" whenever focus changes.
 theme: mono
-now:
-  - title: VESTIGIUM
-    text: "Now public on GitHub for anyone to use with their own vaults. I keep improving it as I use it every day."
-    status: in progress
+now: []
 roadmap:
   - step: "Upper secondary school, year 1: Information Technology and Media Production"
     when: 2026–27
