@@ -22,7 +22,7 @@ cv:
       - label: Programming
         details: "Luau (Roblox); Python, SQL, HTML, CSS, TypeScript and C++ *(in progress)*"
       - label: Tools
-        details: "Git, GitHub, VS Code, Obsidian, Adobe Creative Cloud; Linux, networking and Blender *(in progress)*"
+        details: "Git, GitHub, VS Code, Obsidian, Adobe Creative Cloud; Linux, networking, Blender, Rojo and Roblox Studio *(in progress)*"
       - label: Languages
         details: Norwegian (native), English (fluent)
     Projects:
@@ -42,7 +42,7 @@ cv:
         highlights:
           - Python script that generates the site as plain HTML and CSS, with no site builder or framework
           - GitHub Actions workflow that rebuilds and publishes the PDF and the site on every change
-    Courses:
+    Courses and Certificates:
       - label: "Claude Academy: Building with the Claude API"
         details: API use, prompt engineering, tool use and evaluation *(in progress)*
       - label: "Claude Academy: Claude Code in Action"
