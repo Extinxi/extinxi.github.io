@@ -15,45 +15,53 @@ cv:
       username: Extinxi
   sections:
     Profile:
-      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent setup that gives AI assistants long-term memory, routes work between models to keep costs down, and checks its own results. Open to internships, apprenticeships and summer jobs in AI, software and IT."
+      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent system that gives AI assistants long-term memory, routes work between models to keep costs down, and has reviewer agents for high-stakes work. Open to internships and summer jobs in AI, software and IT, and to an apprenticeship from 2028."
     Skills:
       - label: AI engineering
-        details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex, MCP servers; tool calling, RAG and evaluation *(in progress)*"
+        details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex; tool calling, MCP servers, RAG and evaluation *(in progress)*"
       - label: Programming
-        details: "Luau (strict typing); Python, SQL, HTML, CSS, TypeScript and C++ *(in progress)*"
+        details: "Luau (Roblox); Python, SQL, HTML, CSS, TypeScript and C++ *(in progress)*"
       - label: Tools
-        details: "Git and GitHub, Obsidian, VS Code, Rojo, Roblox Studio; Blender, Linux and networking *(in progress)*"
+        details: "Git, GitHub, VS Code, Obsidian, Adobe Creative Cloud; Linux, networking and Blender *(in progress)*"
       - label: Languages
         details: Norwegian (native), English (fluent)
     Projects:
       - name: VESTIGIUM, a multi-agent AI system
         start_date: 2026-11
         end_date: 2026-12
-        summary: "A ready-made AI workspace: linked Obsidian vaults act as long-term memory for Claude and ChatGPT/Codex agents. Released publicly in December 2026, free for anyone to use with their own vaults and files: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)."
+        summary: "A ready-made AI workspace where linked Obsidian vaults act as long-term memory for Claude and Codex agents. Public since December 2026 and free to use with your own vaults: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)"
         highlights:
           - Model routing that gives large, separate pieces of work to lighter models, while the main model plans, reviews and does the rest
           - Plugin with 12 specialist agents and 23 skills for research, planning, review, memory and security checks, also shipped as four standalone skill packs
+          - Written approval rules for what an agent may do alone and what always needs human approval
           - Python tools for context packs, link checks, review scoring and note transfer, covered by tests
-          - Custom Obsidian plugin (VESTIGIUM Universe) that shows each vault as an interactive galaxy
-    Courses and Certificates:
-      - name: "Anthropic Academy: Building with the Claude API"
-        summary: API use, prompt engineering, tool use and evaluation *(in progress)*
-      - name: "Anthropic Academy: Claude Code in Action"
-        summary: Agentic coding workflows with Claude Code *(in progress)*
-      - name: "Anthropic Academy: Introduction to Model Context Protocol"
-        summary: Building and connecting MCP servers and tools *(in progress)*
-      - name: "Anthropic Academy: AI Fluency and Claude 101"
-        summary: Working with AI effectively, safely and honestly *(in progress)*
+          - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
+      - name: extinxi.github.io, a CV built from code
+        date: 2026-12
+        summary: "One YAML file becomes both this CV as a PDF and a website: [github.com/Extinxi/extinxi.github.io](https://github.com/Extinxi/extinxi.github.io)"
+        highlights:
+          - Python script that generates the site as plain HTML and CSS, with no site builder or framework
+          - GitHub Actions workflow that rebuilds and publishes the PDF and the site on every change
+    Courses:
+      - label: "Claude Academy: Building with the Claude API"
+        details: API use, prompt engineering, tool use and evaluation *(in progress)*
+      - label: "Claude Academy: Claude Code in Action"
+        details: Agentic coding workflows with Claude Code *(in progress)*
+      - label: "Claude Academy: Introduction to Model Context Protocol"
+        details: Building and connecting MCP servers *(in progress)*
+      - label: "Claude Academy: AI Fluency: Framework and Foundations"
+        details: Working with AI effectively and safely *(in progress)*
+      - label: "Claude Academy: Claude 101"
+        details: Using Claude for everyday work *(in progress)*
     Education:
       - institution: Upper secondary school (current)
         area: Information Technology and Media Production
         degree: Year 1
         start_date: 2026-08
         end_date: present
-        location: Norway
         highlights:
           - "Subjects: Concept Development and Programming, Technology Understanding, Production and Storytelling"
-          - "Next: year 2, Information Technology (from 2027)"
+          - "Planned next: year 2, Information Technology, from August 2027"
 design:
   theme: engineeringresumes
   page:

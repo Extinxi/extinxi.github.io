@@ -23,6 +23,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
 REPO_URL = "https://github.com/Extinxi/extinxi.github.io"
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+        "%3Crect width='32' height='32' rx='7' fill='%23111112'/%3E"
+        "%3Cpath d='M10 8h12M10 16h9M10 24h12M10 8v16' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -189,6 +192,11 @@ def main():
     pdfs = sorted(glob.glob(str(ROOT / "rendercv_output" / "*_CV.pdf")))
     DIST.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "style.css", DIST / "style.css")
+    if (HERE / "assets").is_dir():
+        shutil.copytree(HERE / "assets", DIST / "assets", dirs_exist_ok=True)
+    images = [m for m in site.get("images") or []
+              if isinstance(m, dict) and ok(m.get("project")) and ok(m.get("file"))
+              and (HERE / "assets" / str(m["file"])).is_file()]
     has_pdf = bool(pdfs)
     if has_pdf:
         shutil.copyfile(pdfs[0], DIST / "cv.pdf")
@@ -204,7 +212,13 @@ def main():
 
     desc_src = plain(headline) if headline else name
     description = "%s: %s" % (name, desc_src) if headline else name
-    title = "%s | %s" % (name, plain(headline).split(".")[0][:70]) if headline else name
+    title = "%s | %s" % (name, plain(headline).split(" · ")[0]) if headline else name
+
+    url = cv.get("website") if ok(cv.get("website")) else ""
+    url_meta = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (esc(url), esc(url))) if url else ""
+    if url and images:
+        url_meta += '<meta property="og:image" content="%s/assets/%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (
+            esc(url.rstrip("/")), esc(images[0]["file"]))
 
     head = f"""<!DOCTYPE html>
 <html lang="en" data-theme="{esc(theme)}">
@@ -216,7 +230,8 @@ def main():
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="profile">
-<meta name="color-scheme" content="dark">
+{url_meta}<meta name="color-scheme" content="dark">
+<link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -257,6 +272,13 @@ def main():
                 tiles = '<ul class="tiles">%s</ul>' % "".join(
                     '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
                     for k, h in enumerate(hl))
+            shot = ""
+            for m in images:
+                if main_n.lower().startswith(str(m["project"]).strip().lower()):
+                    cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
+                    shot = '<figure class="shot"><img src="assets/%s" alt="%s" loading="lazy">%s</figure>' % (
+                        esc(m["file"]), esc(m.get("alt") or ""), cap)
+                    break
             cur = ""
             for n in now_items:
                 if str(n["title"]).strip().lower() in main_n.lower():
@@ -264,29 +286,31 @@ def main():
                     break
             cls = "project featured" if i == 0 else "project"
             cards.append(
-                '<article class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s</article>' % (
+                '<article class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s%s</article>' % (
                     cls, md(main_n), when_html(dr),
                     ('<p class="sub">%s</p>' % md(sub_n)) if sub_n else "",
                     ("<p class=\"lead\">%s</p>" % mdt(p["summary"])) if ok(p.get("summary")) else "",
-                    tiles, cur))
+                    shot, tiles, cur))
         parts.append(section("projects", "Projects", "\n".join(cards)))
 
     # Courses and certificates
-    courses = find(secs, "courses and certificates", "courses", "certificates")
+    courses_title = next((k for k in secs if k.strip().lower() in ("courses and certificates", "courses", "certificates")), "Courses")
+    courses = find(secs, courses_title.strip().lower())
     cc = []
     for c in courses:
-        if isinstance(c, dict) and ok(c.get("name")):
-            nm = str(c["name"])
+        if isinstance(c, dict) and ok(c.get("name") or c.get("label")):
+            nm = str(c.get("name") or c["label"])
+            info = c.get("summary") or c.get("details")
             kicker = ""
             if ":" in nm:
                 kicker, nm = [x.strip() for x in nm.split(":", 1)]
             cc.append('<li class="course">%s<h3>%s</h3>%s</li>' % (
                 ('<span class="kicker">%s</span>' % esc(kicker)) if kicker else "",
-                md(nm), ("<p>%s</p>" % mdt(c["summary"])) if ok(c.get("summary")) else ""))
+                md(nm), ("<p>%s</p>" % mdt(info)) if ok(info) else ""))
         elif isinstance(c, str) and ok(c):
             cc.append('<li class="course"><h3>%s</h3></li>' % mdt(c))
     if cc:
-        parts.append(section("courses", "Courses and certificates", '<ul class="courses">%s</ul>' % "".join(cc)))
+        parts.append(section("courses", courses_title, '<ul class="courses">%s</ul>' % "".join(cc)))
 
     # Skills
     skills = [s for s in find(secs, "skills") if isinstance(s, dict) and ok(s.get("label")) and ok(s.get("details"))]
@@ -330,7 +354,7 @@ def main():
 
     foot = f"""</main>
 <footer>
-<p>Built from one YAML file &middot; <a href="{REPO_URL}">source on GitHub</a></p>
+<p>Updated {MONTHS[date.today().month - 1]} {date.today().year} &middot; built from one YAML file &middot; <a href="{REPO_URL}">source on GitHub</a></p>
 </footer>
 </div>
 </body>

@@ -1,6 +1,12 @@
 # Website-only parts (not on the 1-page PDF). Update "now" whenever focus changes.
 theme: mono
 now: []
+# Pictures for project cards. "project" must match the start of the name in cv.yaml.
+images:
+  - project: VESTIGIUM
+    file: vestigium-universe.jpg
+    alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
+    caption: The Universe plugin, where every note is a star
 roadmap:
   - step: "Upper secondary school, year 1: Information Technology and Media Production"
     when: 2026–27
@@ -18,5 +24,4 @@ roadmap:
     when: later
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
-    when: goal
     status: goal

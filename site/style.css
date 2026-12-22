@@ -132,12 +132,16 @@ p { margin: 0; }
 .project h3 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); letter-spacing: -.035em; line-height: 1.05; }
 .project .sub { margin-top: var(--s2); font-size: 1.05rem; }
 .lead { margin-top: var(--s4); max-width: 46rem; font-size: 1.05rem; color: var(--text); }
+.shot { margin: var(--s5) 0 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-sm); }
+.shot figcaption { margin-top: var(--s2); color: var(--muted); font-size: .85rem; }
 .tiles { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
 .tile {
   position: relative; padding: var(--s4) var(--s4) var(--s4); border: 1px solid var(--border);
   border-radius: var(--r-sm); background: var(--bg); font-size: .95rem; line-height: 1.55; color: var(--muted);
   transition: border-color .2s, transform .2s;
 }
+.tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tile:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .tile .idx { display: block; margin-bottom: var(--s2); font: 600 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--accent); }
 .current {
@@ -150,6 +154,7 @@ p { margin: 0; }
 /* Courses */
 .courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
 .course { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); }
+.course:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .course .kicker { color: var(--accent); }
 .course p { color: var(--muted); font-size: .95rem; }
 .course p .tag { margin-left: .2em; }
