@@ -81,7 +81,7 @@ def date_range(item):
 
 
 def section(sid, title, body):
-    return '<section id="%s" aria-labelledby="h-%s">\n<h2 id="h-%s">%s</h2>\n%s\n</section>' % (
+    return '<section id="%s" aria-labelledby="h-%s">\n<h2 id="h-%s">%s</h2>\n<div>%s</div>\n</section>' % (
         sid, sid, sid, esc(title), body)
 
 
@@ -90,7 +90,7 @@ def ul(items, cls=""):
     if not items:
         return ""
     c = ' class="%s"' % cls if cls else ""
-    return "<ul%s>%s</ul>" % (c, "".join("<li>%s</li>" % md(i) for i in items))
+    return "<ul%s>%s</ul>" % (c, "".join("<li>%s</li>" % mdt(i) for i in items))
 
 
 def paragraphs(entries):
@@ -102,11 +102,6 @@ def find(sections, *names):
         if k.strip().lower() in names:
             return v or []
     return []
-
-
-def pill(status):
-    cls = re.sub(r"[^a-z]+", "-", str(status).lower()).strip("-")
-    return '<span class="pill pill-%s">%s</span>' % (esc(cls), esc(status))
 
 
 TAG_RE = re.compile(r"\s*\*\(([^)]+)\)\*")
@@ -127,7 +122,7 @@ def tag_html(tag):
 
 
 def mdt(text):
-    """Markdown with a trailing *(tag)* rendered as a small pill after the text."""
+    """Markdown with a trailing *(tag)* shown in grey after the text."""
     t = str(text)
     m = TAG_RE.search(t)
     if not m:
@@ -141,7 +136,7 @@ def mdt(text):
     return md(before.rstrip()) + " " + tag_html(tag) + (md(trail) if trail else "")
 
 
-def split_chips(segment):
+def split_items(segment):
     """'a, b, c and d' -> [a, b, c, d]; 'and' is split only in the last comma part."""
     parts = [p.strip() for p in segment.split(",") if p.strip()]
     if len(parts) > 1:
@@ -155,20 +150,17 @@ def skill_groups(details):
     groups = []
     for seg in str(details).split(";"):
         clean, tag = tagged(seg)
-        chips = split_chips(clean)
-        if chips:
-            groups.append((chips, tag))
+        items = split_items(clean)
+        if items:
+            groups.append((items, tag))
     return groups
 
 
-def chip_list(groups):
-    out = []
-    for chips, tag in groups:
-        cls = "chip wip" if tag else "chip"
-        out.append("".join('<li class="%s">%s</li>' % (cls, md(c)) for c in chips))
-        if tag:
-            out.append('<li class="chip-tag">%s</li>' % tag_html(tag))
-    return '<ul class="chips">%s</ul>' % "".join(out)
+def skill_lines(groups):
+    """One line per group. A tagged group is shown in grey, ending with its tag."""
+    return "".join('<dd%s>%s%s</dd>' % (
+        ' class="wip"' if tag else "", md(", ".join([items[0][:1].upper() + items[0][1:]] + items[1:])), " " + tag_html(tag) if tag else "")
+        for items, tag in groups)
 
 
 def when_html(dr):
@@ -192,6 +184,7 @@ def main():
     pdfs = sorted(glob.glob(str(ROOT / "rendercv_output" / "*_CV.pdf")))
     DIST.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "style.css", DIST / "style.css")
+    shutil.copytree(HERE / "fonts", DIST / "fonts", dirs_exist_ok=True)
     if (HERE / "assets").is_dir():
         shutil.copytree(HERE / "assets", DIST / "assets", dirs_exist_ok=True)
     images = [m for m in site.get("images") or []
@@ -204,10 +197,10 @@ def main():
     links = []
     for sn in cv.get("social_networks") or []:
         if str(sn.get("network", "")).lower() == "github" and ok(sn.get("username")):
-            links.append(("GitHub", "https://github.com/%s" % sn["username"], "ghost"))
+            links.append(("GitHub", "https://github.com/%s" % sn["username"]))
     if email:
-        links.append((email, "mailto:%s" % email, "ghost"))
-    link_html = "".join('<a class="%s" href="%s">%s</a>' % (c, esc(u), esc(t)) for t, u, c in links)
+        links.append((email, "mailto:%s" % email))
+    link_html = "".join('<a href="%s">%s</a>' % (esc(u), esc(t)) for t, u in links)
     pdf_btn = '<a class="btn" href="cv.pdf" download>Download CV (PDF)</a>' if has_pdf else ""
 
     desc_src = plain(headline) if headline else name
@@ -232,6 +225,7 @@ def main():
 <meta property="og:type" content="profile">
 {url_meta}<meta name="color-scheme" content="dark">
 <link rel="icon" href="{ICON}">
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -254,12 +248,12 @@ def main():
     if about:
         parts.append(section("about", "About", '<div class="prose">%s</div>' % about))
 
-    # Projects (first one is featured)
+    # Projects
     projs = [p for p in find(secs, "projects") if isinstance(p, dict) and ok(p.get("name"))]
     now_items = [n for n in site.get("now") or [] if isinstance(n, dict) and ok(n.get("title")) and ok(n.get("text"))]
     if projs:
         cards = []
-        for i, p in enumerate(projs):
+        for p in projs:
             full = str(p["name"])
             if ", " in full:
                 main_n, sub_n = full.split(", ", 1)
@@ -267,11 +261,7 @@ def main():
                 main_n, sub_n = full, ""
             dr = date_range(p)
             hl = [h for h in (p.get("highlights") or []) if ok(h)]
-            tiles = ""
-            if hl:
-                tiles = '<ul class="tiles">%s</ul>' % "".join(
-                    '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
-                    for k, h in enumerate(hl))
+            bullets = ul(hl, "bullets")
             shot = ""
             for m in images:
                 if main_n.lower().startswith(str(m["project"]).strip().lower()):
@@ -284,13 +274,12 @@ def main():
                 if str(n["title"]).strip().lower() in main_n.lower():
                     cur = '<p class="current"><span class="label">Currently</span><span>%s</span></p>' % md(n["text"])
                     break
-            cls = "project featured" if i == 0 else "project"
             cards.append(
-                '<article class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s%s</article>' % (
-                    cls, md(main_n), when_html(dr),
+                '<article class="project"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s%s</article>' % (
+                    md(main_n), when_html(dr),
                     ('<p class="sub">%s</p>' % md(sub_n)) if sub_n else "",
                     ("<p class=\"lead\">%s</p>" % mdt(p["summary"])) if ok(p.get("summary")) else "",
-                    shot, tiles, cur))
+                    shot, bullets, cur))
         parts.append(section("projects", "Projects", "\n".join(cards)))
 
     # Courses and certificates
@@ -301,14 +290,15 @@ def main():
         if isinstance(c, dict) and ok(c.get("name") or c.get("label")):
             nm = str(c.get("name") or c["label"])
             info = c.get("summary") or c.get("details")
-            kicker = ""
+            school = ""
             if ":" in nm:
-                kicker, nm = [x.strip() for x in nm.split(":", 1)]
-            cc.append('<li class="course">%s<h3>%s</h3>%s</li>' % (
-                ('<span class="kicker">%s</span>' % esc(kicker)) if kicker else "",
-                md(nm), ("<p>%s</p>" % mdt(info)) if ok(info) else ""))
+                school, nm = [x.strip() for x in nm.split(":", 1)]
+            text, tag = tagged(info) if ok(info) else ("", None)
+            desc = ". ".join(esc(school) if i == 0 else md(text) for i, x in enumerate((school, text)) if x)
+            cc.append('<li><div class="row"><h3>%s</h3>%s</div>%s</li>' % (
+                md(nm), tag_html(tag), '<p class="desc">%s</p>' % desc if desc else ""))
         elif isinstance(c, str) and ok(c):
-            cc.append('<li class="course"><h3>%s</h3></li>' % mdt(c))
+            cc.append("<li><h3>%s</h3></li>" % mdt(c))
     if cc:
         parts.append(section("courses", courses_title, '<ul class="courses">%s</ul>' % "".join(cc)))
 
@@ -319,9 +309,9 @@ def main():
         for s in skills:
             g = skill_groups(s["details"])
             if g:
-                cards.append('<div class="skill"><h3>%s</h3>%s</div>' % (esc(s["label"]), chip_list(g)))
+                cards.append('<div><dt>%s</dt>%s</div>' % (esc(s["label"]), skill_lines(g)))
         if cards:
-            parts.append(section("skills", "Skills", '<div class="skills">%s</div>' % "".join(cards)))
+            parts.append(section("skills", "Skills", '<dl class="skills">%s</dl>' % "".join(cards)))
 
     # Education
     edu = [e for e in find(secs, "education") if isinstance(e, dict)]
@@ -334,9 +324,9 @@ def main():
             continue
         sub = " · ".join(x for x in [area if inst else "", e.get("location") if ok(e.get("location")) else ""] if x)
         dr = date_range(e)
-        out.append('<article class="card"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
+        out.append('<article class="edu"><div class="row"><h3>%s</h3>%s</div>%s%s</article>' % (
             md(main_t), when_html(dr),
-            ('<p class="sub">%s</p>' % md(sub)) if sub else "", ul(e.get("highlights") or [])))
+            ('<p class="sub">%s</p>' % md(sub)) if sub else "", ul(e.get("highlights") or [], "bullets")))
     if out:
         parts.append(section("education", "Education", "\n".join(out)))
 
@@ -347,9 +337,8 @@ def main():
         for r in road:
             st = r.get("status", "planned")
             cls = re.sub(r"[^a-z]+", "-", str(st).lower()).strip("-")
-            items.append('<li class="step step-%s"><div class="row">%s%s</div><p>%s</p></li>' % (
-                esc(cls), when_html(r["when"]) if ok(r.get("when")) else "",
-                pill(st) if ok(st) else "", md(r["step"])))
+            when = r["when"] if ok(r.get("when")) else str(st).capitalize()
+            items.append('<li class="step-%s">%s<p>%s</p></li>' % (esc(cls), when_html(when), md(r["step"])))
         parts.append(section("roadmap", "Roadmap", '<ol class="timeline">%s</ol>' % "".join(items)))
 
     foot = f"""</main>

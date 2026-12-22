@@ -9,19 +9,19 @@ images:
     caption: The Universe plugin, where every note is a star
 roadmap:
   - step: "Upper secondary school, year 1: Information Technology and Media Production"
-    when: 2026–27
+    when: Now, 2026–27
     status: now
   - step: "Upper secondary school, year 2: Information Technology"
-    when: from 2027
+    when: From 2027
     status: next
   - step: Military cyber/AI service or an IT apprenticeship, with real work practice
-    when: from about 2028
+    when: From about 2028
     status: planned
   - step: Higher vocational college, a two-year programme in software or AI
-    when: later
+    when: Later
     status: planned
   - step: Bachelor-level degree in informatics or AI, then a master's in applied AI
-    when: later
+    when: Later
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
     status: goal

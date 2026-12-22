@@ -4,7 +4,7 @@ My CV as one YAML file. From it, GitHub Actions builds a PDF (with [RenderCV](ht
 
 - `cv.yaml` is the single source of truth (RenderCV 2.8 format). It feeds the PDF and the website.
 - `site.yaml` holds the website-only parts: "Now building", project pictures (files in `site/assets/`) and the roadmap.
-- `site/build.py` turns both into `site/dist/index.html`, using `site/style.css`. It needs only Python and PyYAML.
+- `site/build.py` turns both into `site/dist/index.html`, using `site/style.css` and the font in `site/fonts/` (Source Sans 3, SIL Open Font License, also used in the PDF). It needs only Python and PyYAML.
 - `profile-README.md` is the text for the GitHub profile repo (`Extinxi/Extinxi`).
 
 ## Update
