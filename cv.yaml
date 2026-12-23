@@ -40,12 +40,12 @@ cv:
           - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
       - name: Revocamen, an undo button for Claude Code
         date: 2026-12
-        summary: "A Windows app that checks whether Claude Code did what you asked, and undoes the changes you didn't ask for. Source-available and free for personal use: [github.com/Extinxi/revocamen](https://github.com/Extinxi/revocamen)"
+        summary: "A finished Windows app that checks whether Claude Code did what you asked, and undoes the changes you didn't ask for. Source-available and free for personal use: [github.com/Extinxi/revocamen](https://github.com/Extinxi/revocamen)"
         highlights:
           - A small AI model on the user's own PC compares each file change with the request and flags what wasn't asked for
           - Undo put 19 of 20 staged AI accidents completely right in testing
           - Runs in the background and records each Claude Code task by itself through hooks
-          - Built with Python and SQLite, with over 730 automated tests and an installer made by GitHub Actions
+          - Built with Python and SQLite, with over 770 automated tests and an installer made by GitHub Actions
       - name: Spatium, a space theme for Zen Browser
         date: 2026-12
         summary: "A black theme with a 3D start page where every folder of links is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
