@@ -180,11 +180,9 @@ p { margin: 0; }
 .step .row { justify-content: flex-start; align-items: center; gap: var(--s3); }
 .step p { margin-top: var(--s1); max-width: 42rem; }
 .step p { color: var(--muted); }
-.step-now { margin-bottom: var(--s5); padding: var(--s4) var(--s5); background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r); }
-.step-now::before { top: 1.4rem; }
 .step-done p { color: var(--text); }
-.step-now p { color: var(--text); font-weight: 600; font-size: 1.1rem; }
-.step-now .details { color: var(--muted); font-weight: 400; font-size: .95rem; }
+.step-now p { color: var(--text); }
+.step-now .details { color: var(--muted); font-size: .95rem; }
 
 footer { margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid var(--border); color: var(--muted); font: .78rem/1.5 var(--mono); }
 
