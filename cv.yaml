@@ -38,6 +38,13 @@ cv:
           - Written approval rules for what an agent may do alone and what always needs human approval
           - Python tools for context packs, link checks, review scoring and note transfer, covered by tests
           - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
+      - name: Spatium, a space theme for Zen Browser
+        date: 2026-12
+        summary: "A black theme with a start page where every bookmark folder is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
+        highlights:
+          - Planets, rings and shadows calculated live in WebGL shaders, with plain JavaScript and CSS and no libraries
+          - Automated tests that open Zen's menus, settings and built-in pages and look for unreadable text
+          - Python installer with a preview, a backup of the old theme and a clean removal
     Courses and Certificates:
       - label: "Claude Academy: Building with the Claude API"
         details: API use, prompt engineering, tool use and evaluation *(in progress)*

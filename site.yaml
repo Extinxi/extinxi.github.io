@@ -7,6 +7,10 @@ images:
     file: vestigium-universe.jpg
     alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
     caption: The Universe plugin, where every note is a star
+  - project: Spatium
+    file: spatium-start-page.jpg
+    alt: "The Spatium start page in Zen Browser: planets named after bookmark folders circle a large clock and a search bar"
+    caption: The start page, where a click on a planet opens its links as moons
 # The website shows this instead of the Education section, which is only in the PDF.
 # Status: done, now, next, planned or goal. Only "now" is highlighted.
 roadmap_title: Education roadmap
