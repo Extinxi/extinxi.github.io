@@ -7,6 +7,10 @@ images:
     file: vestigium-universe.jpg
     alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
     caption: The Universe plugin, where every note is a star
+  - project: Revocamen
+    file: revocamen-task.jpg
+    alt: "Revocamen showing the file changes from one AI task and which of them weren't asked for"
+    caption: One task in Revocamen, with example data
   - project: Spatium
     file: spatium-start-page.jpg
     alt: "The Spatium start page in Zen Browser: planets named after bookmark folders circle a large clock and a search bar"

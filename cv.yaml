@@ -38,6 +38,14 @@ cv:
           - Written approval rules for what an agent may do alone and what always needs human approval
           - Python tools for context packs, link checks, review scoring and note transfer, covered by tests
           - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
+      - name: Revocamen, an undo button for AI agents
+        date: 2026-12
+        summary: "A Windows app that checks whether an AI agent did what you asked, and undoes the changes you didn't ask for. Source-available and free for personal use: [github.com/Extinxi/revocamen](https://github.com/Extinxi/revocamen)"
+        highlights:
+          - A small AI model on the user's own PC compares each file change with the request and flags what wasn't asked for
+          - Undo put 19 of 20 staged AI accidents completely right in testing
+          - Works with Claude Code through hooks, and with other AI tools by pasting in the request
+          - Built with Python and SQLite, with over 730 automated tests and an installer made by GitHub Actions
       - name: Spatium, a space theme for Zen Browser
         date: 2026-12
         summary: "A black theme with a start page where every bookmark folder is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
@@ -69,11 +77,23 @@ design:
   theme: engineeringresumes
   page:
     size: a4
-    top_margin: 1.5cm
-    bottom_margin: 1.5cm
+    top_margin: 1.2cm
+    bottom_margin: 1.2cm
     left_margin: 1.7cm
     right_margin: 1.7cm
   header:
     space_below_name: 0.4cm
     space_below_headline: 0.4cm
     space_below_connections: 0.4cm
+  sections:
+    space_between_regular_entries: 0.3cm
+  section_titles:
+    space_above: 0.4cm
+    space_below: 0.2cm
+  typography:
+    font_size:
+      body: 9.5pt
+  entries:
+    date_and_location_width: 3.4cm
+    highlights:
+      space_between_items: 0.04cm
