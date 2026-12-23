@@ -7,9 +7,13 @@ images:
     file: vestigium-universe.jpg
     alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
     caption: The Universe plugin, where every note is a star
+# The website shows this instead of the Education section, which is only in the PDF.
+# Status: done, now, next, planned or goal. Only "now" is highlighted.
+roadmap_title: Education roadmap
 roadmap:
   - step: "Upper secondary school, year 1: Information Technology and Media Production"
     when: 2026–27
+    details: "Subjects: Concept Development and Programming, Technology Understanding, Production and Storytelling"
     status: now
   - step: "Upper secondary school, year 2: Information Technology"
     when: from 2027

@@ -156,6 +156,8 @@ def skill_groups(details):
     for seg in str(details).split(";"):
         clean, tag = tagged(seg)
         chips = split_chips(clean)
+        if len(chips) == 1 and " and " in chips[0] and tag:
+            chips = chips[0].split(" and ")
         if chips:
             groups.append((chips, tag))
     return groups
@@ -186,7 +188,6 @@ def main():
 
     name = cv["name"] if ok(cv.get("name")) else "Curriculum vitae"
     headline = cv.get("headline") if ok(cv.get("headline")) else ""
-    location = cv.get("location") if ok(cv.get("location")) else ""
     email = cv.get("email") if ok(cv.get("email")) else ""
 
     pdfs = sorted(glob.glob(str(ROOT / "rendercv_output" / "*_CV.pdf")))
@@ -208,7 +209,7 @@ def main():
     if email:
         links.append((email, "mailto:%s" % email, "ghost"))
     link_html = "".join('<a class="%s" href="%s">%s</a>' % (c, esc(u), esc(t)) for t, u, c in links)
-    pdf_btn = '<a class="btn" href="cv.pdf" download>Download CV (PDF)</a>' if has_pdf else ""
+    pdf_btn = '<a href="cv.pdf" download>Download CV (PDF)</a>' if has_pdf else ""
 
     desc_src = plain(headline) if headline else name
     description = "%s: %s" % (name, desc_src) if headline else name
@@ -242,7 +243,6 @@ def main():
 {('<p class="headline">%s</p>' % md(headline)) if headline else ''}
 <div class="contact">
 <nav class="links" aria-label="Contact">{link_html}{pdf_btn}</nav>
-{('<p class="loc">%s</p>' % esc(location)) if location else ''}
 </div>
 </header>
 <main id="main">
@@ -323,8 +323,9 @@ def main():
         if cards:
             parts.append(section("skills", "Skills", '<div class="skills">%s</div>' % "".join(cards)))
 
-    # Education
-    edu = [e for e in find(secs, "education") if isinstance(e, dict)]
+    # Education (the roadmap covers it when there is one)
+    road = [r for r in site.get("roadmap") or [] if isinstance(r, dict) and ok(r.get("step"))]
+    edu = [] if road else [e for e in find(secs, "education") if isinstance(e, dict)]
     out = []
     for e in edu:
         inst = e.get("institution") if ok(e.get("institution")) else ""
@@ -341,16 +342,16 @@ def main():
         parts.append(section("education", "Education", "\n".join(out)))
 
     # Roadmap
-    road = [r for r in site.get("roadmap") or [] if isinstance(r, dict) and ok(r.get("step"))]
     if road:
         items = []
         for r in road:
             st = r.get("status", "planned")
             cls = re.sub(r"[^a-z]+", "-", str(st).lower()).strip("-")
-            items.append('<li class="step step-%s"><div class="row">%s%s</div><p>%s</p></li>' % (
+            items.append('<li class="step step-%s"><div class="row">%s%s</div><p>%s</p>%s</li>' % (
                 esc(cls), when_html(r["when"]) if ok(r.get("when")) else "",
-                pill(st) if ok(st) else "", md(r["step"])))
-        parts.append(section("roadmap", "Roadmap", '<ol class="timeline">%s</ol>' % "".join(items)))
+                pill(st) if ok(st) else "", md(r["step"]),
+                ('<p class="details">%s</p>' % md(r["details"])) if ok(r.get("details")) else ""))
+        parts.append(section("roadmap", site.get("roadmap_title") or "Roadmap", '<ol class="timeline">%s</ol>' % "".join(items)))
 
     foot = f"""</main>
 <footer>
