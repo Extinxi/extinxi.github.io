@@ -13,6 +13,7 @@ images:
     caption: One task in Revocamen, with example data
   - project: Spatium
     file: spatium-start-page.jpg
+    depth: spatium-depth.png  # near parts are bright; makes the picture 3D
     alt: "The Spatium start page in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
     caption: The start page with example folders. Click a planet to fly to it, and its links become moons
 # The website shows this instead of the Education section, which is only in the PDF.
@@ -37,3 +38,36 @@ roadmap:
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
     status: goal
+# The dotted figure at the top changes between these. Shapes are drawn in site/alive.js.
+hero:
+  - project: VESTIGIUM
+    shape: galaxy
+  - project: Revocamen
+    shape: raven
+  - project: Spatium
+    shape: planet
+# Exploded view on a project card, listed from top to bottom. "tile" is the number of the matching box.
+exploded:
+  - project: VESTIGIUM
+    caption: VESTIGIUM taken apart. The numbers match the boxes below
+    parts:
+      - {label: Universe plugin, symbol: galaxy, tile: 5}
+      - {label: Approval rules, symbol: rules, tile: 3}
+      - {label: Agents and skills, symbol: agents, tile: 2}
+      - {label: Model routing, symbol: routing, tile: 1}
+      - {label: Python tools, symbol: tools, tile: 4}
+      - {label: Linked vaults as memory, symbol: vaults}
+# Before/after slider on a project card.
+compare:
+  - project: Revocamen
+    request: Change the opening hours on Saturday to 9:00 to 15:00 on the front page. Nothing else.
+    before: What the AI did
+    after: After undo
+    caption: Drag to compare. The new hours stay, the new style and the signup box go. An example page, not a real one
+    page:
+      title: The Corner Café
+      extra: [Join our newsletter!, your@email, Sign up]
+      hours:
+        - {day: Monday to Friday, hours: "8:00 to 17:00"}
+        - {day: Saturday, hours: "9:00 to 15:00", asked: true}
+        - {day: Sunday, hours: Closed}

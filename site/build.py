@@ -19,6 +19,8 @@ except ImportError:  # fallback for environments that only have ruamel.yaml
     def load_yaml(p):
         return YAML(typ="safe").load(p.read_text(encoding="utf-8"))
 
+import figures  # site/figures.py
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
@@ -173,6 +175,18 @@ def chip_list(groups):
     return '<ul class="chips">%s</ul>' % "".join(out)
 
 
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
+
+
+def for_project(items, name):
+    """The entry in a site.yaml list whose "project" matches the start of the project's name."""
+    for m in items or []:
+        if isinstance(m, dict) and ok(m.get("project")) and name.lower().startswith(str(m["project"]).strip().lower()):
+            return m
+    return None
+
+
 def when_html(dr):
     return '<span class="when">%s</span>' % esc(dr) if dr else ""
 
@@ -192,7 +206,8 @@ def main():
 
     pdfs = sorted(glob.glob(str(ROOT / "rendercv_output" / "*_CV.pdf")))
     DIST.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE / "style.css", DIST / "style.css")
+    for f in ("style.css", "alive.js"):
+        shutil.copyfile(HERE / f, DIST / f)
     if (HERE / "assets").is_dir():
         shutil.copytree(HERE / "assets", DIST / "assets", dirs_exist_ok=True)
     images = [m for m in site.get("images") or []
@@ -221,6 +236,15 @@ def main():
         url_meta += '<meta property="og:image" content="%s/assets/%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (
             esc(url.rstrip("/")), esc(images[0]["file"]))
 
+    # Dotted figure in the header, with one link per project
+    hero = [h for h in site.get("hero") or [] if isinstance(h, dict) and ok(h.get("project")) and ok(h.get("shape"))]
+    hero_html = ""
+    if hero:
+        hero_html = (
+            '<div class="figure"><div class="figure-space" aria-hidden="true"></div><nav class="picker" aria-label="Projects">%s'
+            '<button type="button" class="motion" aria-label="Pause motion"><i aria-hidden="true"></i></button></nav></div>'
+            % "".join('<a href="#%s" data-shape="%s">%s</a>' % (slug(h["project"]), esc(h["shape"]), esc(h["project"])) for h in hero))
+
     head = f"""<!DOCTYPE html>
 <html lang="en" data-theme="{esc(theme)}">
 <head>
@@ -234,16 +258,21 @@ def main():
 {url_meta}<meta name="color-scheme" content="dark">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="alive.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top">
+<div class="intro">
 <h1>{esc(name)}</h1>
 {('<p class="headline">%s</p>' % md(headline)) if headline else ''}
 <div class="contact">
 <nav class="links" aria-label="Contact">{link_html}{pdf_btn}</nav>
 </div>
+</div>
+{hero_html}
 </header>
 <main id="main">
 """
@@ -273,12 +302,18 @@ def main():
                     '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
                     for k, h in enumerate(hl))
             shot = ""
-            for m in images:
-                if main_n.lower().startswith(str(m["project"]).strip().lower()):
-                    cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
-                    shot = '<figure class="shot"><img src="assets/%s" alt="%s" loading="lazy">%s</figure>' % (
-                        esc(m["file"]), esc(m.get("alt") or ""), cap)
-                    break
+            m = for_project(images, main_n)
+            if m:
+                cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
+                depth = ' data-depth="assets/%s"' % esc(m["depth"]) if ok(m.get("depth")) else ""
+                shot = '<figure class="shot"><div class="pic"%s><img src="assets/%s" alt="%s" loading="lazy"></div>%s</figure>' % (
+                    depth, esc(m["file"]), esc(m.get("alt") or ""), cap)
+            m = for_project(site.get("compare"), main_n)
+            if m:
+                shot += figures.compare(m)
+            m = for_project(site.get("exploded"), main_n)
+            if m:
+                shot += figures.exploded(m)
             cur = ""
             for n in now_items:
                 if str(n["title"]).strip().lower() in main_n.lower():
@@ -286,8 +321,8 @@ def main():
                     break
             cls = "project featured" if i == 0 else "project"
             cards.append(
-                '<article class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s%s</article>' % (
-                    cls, md(main_n), when_html(dr),
+                '<article id="%s" class="%s"><header><div class="row"><h3>%s</h3>%s</div>%s</header>%s%s%s%s</article>' % (
+                    slug(main_n), cls, md(main_n), when_html(dr),
                     ('<p class="sub">%s</p>' % md(sub_n)) if sub_n else "",
                     ("<p class=\"lead\">%s</p>" % mdt(p["summary"])) if ok(p.get("summary")) else "",
                     shot, tiles, cur))
