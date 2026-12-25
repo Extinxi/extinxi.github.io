@@ -78,7 +78,7 @@ def exploded(spec):
 def _page(side, spec):
     page = spec["page"]
     rows = "".join("<tr%s><td>%s</td><td>%s</td></tr>" % (
-        ' class="asked"' if r.get("asked") else "", esc(r["day"]), esc(r["hours"])) for r in page["hours"])
+        ' class="asked"' if r.get("asked") else "", esc(r["left"]), esc(r["right"])) for r in page["rows"])
     extra = ""
     if side == "before":
         extra = '<div class="mock-extra"><b>%s</b><span>%s</span><i>%s</i></div>' % tuple(esc(x) for x in page["extra"])
