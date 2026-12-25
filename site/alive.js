@@ -1,8 +1,8 @@
-/* Motion for the site, in plain JavaScript. Without this file the page still shows everything.
+/* Motion for the site, in plain JavaScript. One idea: everything is made of square dots.
+   Without this file the page still shows everything.
    1. The dotted figure in the header (ordered dithering on a canvas)
-   2. The 3D picture (WebGL and a depth map)
-   3. The light that follows the pointer on cards
-   The exploded view, the reveals and the roadmap line are CSS only (style.css). */
+   2. Pictures and badges that start as dots and turn into the real picture
+   The exploded view and the dotted lines are CSS and SVG only (style.css, figures.py). */
 (() => {
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -239,79 +239,75 @@
     label(); mark(); measure(); start();
   }
 
-  /* ---------- 2. 3D picture ---------- */
-  document.querySelectorAll(".pic[data-depth]").forEach((pic) => {
-    if (reduced.matches) return;
-    const img = pic.querySelector("img"), depth = new Image();
-    let begun = false;
-    onScreen(pic, (v) => {
-      if (!v || begun) return;
-      begun = true;
-      depth.src = pic.dataset.depth;
-      Promise.all([img.decode(), depth.decode()]).then(() => picture3d(pic, img, depth)).catch(() => {});
-    });
+  /* ---------- 2. Pictures made of dots ---------- */
+
+  // Each picture is covered by its own dotted version, and the cover goes away dot by dot as it scrolls into view.
+  if (!reduced.matches) document.querySelectorAll(".pic[data-dots]").forEach((pic) => {
+    const img = pic.querySelector("img");
+    img.decode().then(() => dotted(pic, img, pic.dataset.dots === "badge")).catch(() => {});   // no canvas: the plain picture stays
   });
 
-  function picture3d(pic, img, depth) {
-    const canvas = document.createElement("canvas"), gl = canvas.getContext("webgl", { antialias: false });
-    if (!gl) return;
-    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-    gl.viewport(0, 0, canvas.width, canvas.height);
+  function dotted(pic, img, badge) {
+    const canvas = document.createElement("canvas"), g = canvas.getContext("2d");
+    if (!g) return;
     canvas.setAttribute("aria-hidden", "true");
-    const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x+1.,1.-p.y)/2.;gl_Position=vec4(p,0.,1.);}"));
-    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float;varying vec2 uv;uniform sampler2D pic,depth;uniform vec2 move;void main(){float d=texture2D(depth,uv).r;gl_FragColor=texture2D(pic,uv-move*d);}"));
-    gl.bindAttribLocation(prog, 0, "p");
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    [img, depth].forEach((source, i) => {
-      gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      gl.uniform1i(gl.getUniformLocation(prog, i ? "depth" : "pic"), i);
-    });
-    const move = gl.getUniformLocation(prog, "move");
-    let x = 0, y = 0, mx = 0, my = 0, raf = 0, visible = true;
-    const target = () => {
-      const r = pic.getBoundingClientRect();
-      return [mx * .017, my * .016 + clamp((r.top + r.height / 2) / innerHeight - .5, -.6, .6) * .035];   // pointer and scroll
-    };
-    function frame() {
-      raf = 0;
-      const [tx, ty] = target();
-      x += (tx - x) * .12; y += (ty - y) * .12;
-      gl.uniform2f(move, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (Math.abs(tx - x) + Math.abs(ty - y) > .0002) wake();
-    }
-    const wake = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-    pic.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      const r = pic.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2; wake();
-    });
-    pic.addEventListener("pointerleave", () => { mx = my = 0; wake(); });
-    addEventListener("scroll", wake, { passive: true });
-    onScreen(pic, (v) => { visible = v; wake(); });
-    canvas.addEventListener("webglcontextlost", () => canvas.remove());
-    [x, y] = target(); gl.uniform2f(move, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    pic.append(canvas);
-  }
+    let cols = 0, rows = 0, cell = 4, lit, order, done = 0, goal = 0, raf = 0, last = 0, width = 0;
 
-  /* ---------- 3. Light on cards ---------- */
-  if (matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".project, .course, .skill").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", e.clientX - r.left + "px");
-        card.style.setProperty("--my", e.clientY - r.top + "px");
-      }, { passive: true });
-    });
+    function measure() {
+      const w = pic.clientWidth, h = pic.clientHeight;
+      if (!w || !h || w === width) return;
+      width = w;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      cell = Math.round((w > 600 ? 4 : w > 200 ? 3 : 2) * dpr);   // whole screen pixels, or thin seams show between dots
+      cols = Math.ceil(canvas.width / cell); rows = Math.ceil(canvas.height / cell);
+      const small = document.createElement("canvas"), s = small.getContext("2d", { willReadFrequently: true });
+      small.width = cols; small.height = rows;
+      s.imageSmoothingQuality = "high";
+      s.drawImage(img, 0, 0, cols, rows);
+      const px = s.getImageData(0, 0, cols, rows).data, when = new Float32Array(cols * rows);
+      lit = new Uint8Array(cols * rows);
+      for (let y = 0, k = 0; y < rows; y++) for (let x = 0; x < cols; x++, k++) {
+        const v = (px[k * 4] * .3 + px[k * 4 + 1] * .59 + px[k * 4 + 2] * .11) / 255;
+        const t = Math.min(1, Math.pow(v, .62) * 1.05);   // brighter, so dark pictures still show
+        lit[k] = t > BAYER[(y & 7) * 8 + (x & 7)] ? Math.round(110 + 145 * t) : 0;
+        // Scenes turn from the top down, badges from the middle out, both with ragged edges.
+        const place = badge ? Math.hypot(x / cols - .5, (y / rows - .5) * .7) / .62 : y / rows;
+        when[k] = place * .6 + hash(k) * .4;
+      }
+      order = Uint32Array.from(when.keys()).sort((a, b) => when[a] - when[b]);
+      g.fillStyle = "#09090a"; g.fillRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < order.length; i++) if (i < done * order.length) hole(order[i]); else dot(order[i]);
+    }
+    const hole = (k) => g.clearRect((k % cols) * cell, Math.floor(k / cols) * cell, cell, cell);
+    function dot(k) {
+      if (!lit[k]) return;
+      const w = Math.max(1, Math.round(cell * .56));
+      g.fillStyle = `rgb(${lit[k]},${lit[k]},${lit[k]})`;
+      g.fillRect((k % cols) * cell, Math.floor(k / cols) * cell, w, w);
+    }
+
+    function frame(ms) {
+      raf = 0;
+      const before = Math.round(done * order.length);
+      done = Math.min(goal, done + Math.min((ms - (last || ms - 16)) / 1000, .05) / .8);
+      last = ms;
+      for (let i = before, end = Math.round(done * order.length); i < end; i++) hole(order[i]);
+      if (done < goal) raf = requestAnimationFrame(frame);
+      else { last = 0; if (done === 1) canvas.remove(); }
+    }
+    function scroll() {
+      const to = clamp((innerHeight * .92 - pic.getBoundingClientRect().top) / (innerHeight * .5));
+      if (to <= goal) return;                                    // it never turns back into dots
+      goal = to;
+      if (goal === 1) removeEventListener("scroll", scroll);
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    pic.append(canvas);
+    measure();
+    new ResizeObserver(measure).observe(pic);
+    addEventListener("scroll", scroll, { passive: true });
+    scroll();
   }
 })();

@@ -18,11 +18,11 @@ cv:
       - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent system that gives AI assistants long-term memory, routes work between models to keep costs down, and has reviewer agents for high-stakes work."
     Skills:
       - label: AI engineering
-        details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude Code, Codex; tool calling, MCP servers, RAG and evaluation *(in progress)*"
+        details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude API, tool use, agent loops, context management, subagents, skills and hooks, MCP, Claude Code, Codex; RAG, evaluation and building MCP servers *(in progress)*"
       - label: Programming
         details: "Luau (Roblox); Python, SQL, HTML, CSS, TypeScript and C++ *(in progress)*"
       - label: Tools
-        details: "Git, GitHub, VS Code, Obsidian, Adobe Creative Cloud; Blender, Rojo and Roblox Studio *(in progress)*"
+        details: "Git, GitHub, VS Code, Obsidian, Adobe Creative Cloud, Claude Cowork, Claude Tag; Blender, Rojo and Roblox Studio *(in progress)*"
       - label: IT systems
         details: "Linux and computer networking *(in progress)*"
       - label: Languages
@@ -54,16 +54,11 @@ cv:
           - Automated tests in a real Zen Browser check clicks, motion, readable text and seven window shapes
           - Python installer with a preview, a backup of the old theme and a clean removal
     Courses and Certificates:
-      - label: "Claude Academy: Building with the Claude API"
-        details: API use, prompt engineering, tool use and evaluation *(in progress)*
-      - label: "Claude Academy: Claude Code in Action"
-        details: Agentic coding workflows with Claude Code *(in progress)*
-      - label: "Claude Academy: Introduction to Model Context Protocol"
-        details: Building and connecting MCP servers *(in progress)*
-      - label: "Claude Academy: AI Fluency: Framework and Foundations"
-        details: Working with AI effectively and safely *(in progress)*
-      - label: "Claude Academy: Claude 101"
-        details: Using Claude for everyday work *(in progress)*
+      # The website shows the badges and courses from site.yaml instead. Keep both in step.
+      - label: Claude Academy, completed December 2026
+        details: "Claude Platform 101, Claude Code 101, AI Fluency: Framework and Foundations, Claude 101, Introduction to Claude Cowork, Introduction to Claude Tag. Badges on [my website](https://extinxi.github.io/#courses)"
+      - label: Claude Academy, next
+        details: "Building with the Claude API, Claude Code in Action, Introduction to MCP *(in progress)*"
     Education:
       - institution: Upper secondary school (current)
         area: Information Technology and Media Production

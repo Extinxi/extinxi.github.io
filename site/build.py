@@ -187,6 +187,28 @@ def for_project(items, name):
     return None
 
 
+def badge_wall(badges, learning):
+    """Completed courses as badges that link to their verification page, then the courses still in progress."""
+    out = []
+    for b in badges:
+        body = ('<div class="pic" data-dots="badge"><img src="assets/%s" width="1056" height="720" alt="Completion badge: %s"></div>'
+                '<h3>%s</h3>%s<p class="badge-foot">%s<span class="verify">%s</span></p>' % (
+                    esc(b["file"]), esc(b["title"]), md(b["title"]),
+                    '<p class="about">%s</p>' % md(b["details"]) if ok(b.get("details")) else "",
+                    when_html(b["issued"]) if ok(b.get("issued")) else "",
+                    "Verify" if ok(b.get("verify")) else ""))
+        if ok(b.get("verify")):
+            body = '<a href="%s">%s</a>' % (esc(safe_url(b["verify"])), body)
+        out.append('<li class="badge">%s</li>' % body)
+    page = '<ul class="badges">%s</ul>' % "".join(out)
+    nxt = [c for c in learning or [] if isinstance(c, dict) and ok(c.get("title"))]
+    if nxt:
+        page += '<ul class="courses">%s</ul>' % "".join(
+            '<li class="course">%s<h3>%s</h3>%s</li>' % (tag_html("in progress"), md(c["title"]),
+                '<p>%s</p>' % md(c["details"]) if ok(c.get("details")) else "") for c in nxt)
+    return page
+
+
 def when_html(dr):
     return '<span class="when">%s</span>' % esc(dr) if dr else ""
 
@@ -305,9 +327,8 @@ def main():
             m = for_project(images, main_n)
             if m:
                 cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
-                depth = ' data-depth="assets/%s"' % esc(m["depth"]) if ok(m.get("depth")) else ""
-                shot = '<figure class="shot"><div class="pic"%s><img src="assets/%s" alt="%s" loading="lazy"></div>%s</figure>' % (
-                    depth, esc(m["file"]), esc(m.get("alt") or ""), cap)
+                shot = '<figure class="shot"><div class="pic" data-dots="scene"><img src="assets/%s" alt="%s"></div>%s</figure>' % (
+                    esc(m["file"]), esc(m.get("alt") or ""), cap)
             m = for_project(site.get("exploded"), main_n)
             if m:
                 shot += figures.exploded(m)
@@ -329,6 +350,11 @@ def main():
     courses_title = next((k for k in secs if k.strip().lower() in ("courses and certificates", "courses", "certificates")), "Courses")
     courses = find(secs, courses_title.strip().lower())
     cc = []
+    badges = [b for b in site.get("badges") or [] if isinstance(b, dict) and ok(b.get("title")) and ok(b.get("file"))
+              and (HERE / "assets" / str(b["file"])).is_file()]
+    if badges:
+        parts.append(section("courses", courses_title, badge_wall(badges, site.get("learning"))))
+        courses = []
     for c in courses:
         if isinstance(c, dict) and ok(c.get("name") or c.get("label")):
             nm = str(c.get("name") or c["label"])

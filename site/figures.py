@@ -11,10 +11,12 @@ def esc(s):
 # a square from -85 to 85 and tilted with the same matrix.
 ISO = "matrix(.866 .3 -.866 .3 0 0)"
 HALF_W, HALF_H, THICK = 147, 51, 8
+GRAIN = ('<defs><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="%s">'
+         '<rect width="3" height="3"/></pattern></defs>' % ISO)
 
 
 def _dot(x, y, r=5):
-    return '<circle class="ink" cx="%s" cy="%s" r="%s"/>' % (x, y, r)
+    return '<rect class="ink" x="%g" y="%g" width="%g" height="%g"/>' % (x - r, y - r, 2 * r, 2 * r)
 
 
 def _line(*pts):
@@ -64,11 +66,11 @@ def exploded(spec):
         plates.append(
             '<g class="plate" style="--k:%s">'
             '<path class="side" d="M-%d 0L0 %dL%d 0V%dL0 %dL-%d %dZ"/>'
-            '<path class="top-face" d="M0 -%dL%d 0L0 %dL-%d 0Z"/>'
-            '<g transform="%s%s">%s</g></g>' % (k, w, h, w, t, h + t, w, t, h, w, h, w, ISO,
+            '<path class="top-face" d="M0 -%dL%d 0L0 %dL-%d 0Z"/><path class="grain" d="M0 -%dL%d 0L0 %dL-%d 0Z"/>'
+            '<g transform="%s%s">%s</g></g>' % (k, w, h, w, t, h + t, w, t, h, w, h, w, h, w, h, w, ISO,
                 " translate(14 14)" if i else "", _glyph(p.get("symbol"))))
         num = '<span class="idx" aria-hidden="true">%02d</span>' % int(p["tile"]) if p.get("tile") else ""
         labels.append('<li style="--k:%s">%s<span>%s</span></li>' % (k, num, esc(p["label"])))
-    svg = '<svg viewBox="-160 -235 320 470" aria-hidden="true">%s</svg>' % "".join(reversed(plates))
+    svg = '<svg viewBox="-160 -235 320 470" aria-hidden="true">%s%s</svg>' % (GRAIN, "".join(reversed(plates)))
     return ('<figure class="exploded"><div class="ex-stage">%s<ol>%s</ol></div><figcaption>%s</figcaption></figure>'
             % (svg, "".join(labels), esc(spec.get("caption") or "")))

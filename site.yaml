@@ -13,7 +13,6 @@ images:
     caption: One task in Revocamen's window, with example data
   - project: Spatium
     file: spatium-start-page.jpg
-    depth: spatium-depth.png  # near parts are bright; makes the picture 3D. Drawn by site/make_depth.py
     alt: "The Spatium start page in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
     caption: The start page with example folders. Click a planet to fly to it, and its links become moons
 # The website shows this instead of the Education section, which is only in the PDF.
@@ -57,3 +56,43 @@ exploded:
       - {label: Model routing, symbol: routing, tile: 1}
       - {label: Python tools, symbol: tools, tile: 4}
       - {label: Linked vaults as memory, symbol: vaults}
+# Completed courses. The website shows these and "learning" instead of the course list in cv.yaml, which is for the PDF.
+# The picture is the badge itself (from the downloaded PDF), and "verify" is the link printed under it.
+badges:
+  - title: Claude Platform 101
+    details: API requests, choosing a model, tool use, agent loops, skills, MCP and managed agents
+    issued: 25 Dec 2026
+    file: badges/claude-platform-101.webp
+    verify: https://academy.claude.com/verify/2a9a95376b57e1cbab416273cf870ce1
+  - title: Claude Code 101
+    details: Plan, code and review with an agent, CLAUDE.md, subagents, skills, MCP and hooks
+    issued: 23 Dec 2026
+    file: badges/claude-code-101.webp
+    verify: https://academy.claude.com/verify/5131dca4d086833a721347cd38269be7
+  - title: "AI Fluency: Framework and Foundations"
+    details: Delegation, description, discernment and diligence when working with AI
+    issued: 23 Dec 2026
+    file: badges/ai-fluency-framework-foundations.webp
+    verify: https://academy.claude.com/verify/cc1b74fe8374a51fead942b23b8f870c
+  - title: Claude 101
+    details: Using Claude for everyday work
+    issued: 23 Dec 2026
+    file: badges/claude-101.webp
+    verify: https://academy.claude.com/verify/9f62b733d5526f73a08b7d25cfd10368
+  - title: Introduction to Claude Cowork
+    details: Handing over whole tasks, with projects, skills, plugins and safe access
+    issued: 25 Dec 2026
+    file: badges/introduction-to-claude-cowork.webp
+    verify: https://academy.claude.com/verify/9109126d515903e3e7745d68c8f7cff7
+  - title: Introduction to Claude Tag
+    details: Working with Claude in a team's Slack, from one question to ongoing jobs
+    issued: 25 Dec 2026
+    file: badges/introduction-to-claude-tag.webp
+    verify: https://academy.claude.com/verify/64740850fc111b1487942ae38ee98afb
+learning:
+  - title: Building with the Claude API
+    details: API use, prompt engineering, tool use and evaluation
+  - title: Claude Code in Action
+    details: Agentic coding workflows with Claude Code
+  - title: Introduction to Model Context Protocol
+    details: Building and connecting MCP servers
