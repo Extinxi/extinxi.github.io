@@ -13,7 +13,7 @@ images:
     caption: One task in Revocamen, with example data
   - project: Spatium
     file: spatium-start-page.jpg
-    depth: spatium-depth.png  # near parts are bright; makes the picture 3D
+    depth: spatium-depth.png  # near parts are bright; makes the picture 3D. Drawn by site/make_depth.py
     alt: "The Spatium start page in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
     caption: The start page with example folders. Click a planet to fly to it, and its links become moons
 # The website shows this instead of the Education section, which is only in the PDF.
