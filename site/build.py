@@ -308,9 +308,6 @@ def main():
                 depth = ' data-depth="assets/%s"' % esc(m["depth"]) if ok(m.get("depth")) else ""
                 shot = '<figure class="shot"><div class="pic"%s><img src="assets/%s" alt="%s" loading="lazy"></div>%s</figure>' % (
                     depth, esc(m["file"]), esc(m.get("alt") or ""), cap)
-            m = for_project(site.get("compare"), main_n)
-            if m:
-                shot += figures.compare(m)
             m = for_project(site.get("exploded"), main_n)
             if m:
                 shot += figures.exploded(m)

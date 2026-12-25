@@ -1,4 +1,4 @@
-"""The two drawn figures on the project cards: exploded view and before/after slider."""
+"""The exploded view on a project card, drawn from site.yaml."""
 import html
 
 
@@ -72,25 +72,3 @@ def exploded(spec):
     svg = '<svg viewBox="-160 -235 320 470" aria-hidden="true">%s</svg>' % "".join(reversed(plates))
     return ('<figure class="exploded"><div class="ex-stage">%s<ol>%s</ol></div><figcaption>%s</figcaption></figure>'
             % (svg, "".join(labels), esc(spec.get("caption") or "")))
-
-
-# --- Before/after slider -----------------------------------------------------
-def _page(side, spec):
-    page = spec["page"]
-    rows = "".join("<tr%s><td>%s</td><td>%s</td></tr>" % (
-        ' class="asked"' if r.get("asked") else "", esc(r["left"]), esc(r["right"])) for r in page["rows"])
-    extra = ""
-    if side == "before":
-        extra = '<div class="mock-extra"><b>%s</b><span>%s</span><i>%s</i></div>' % tuple(esc(x) for x in page["extra"])
-    return ('<div class="mock mock-%s" aria-hidden="true"><span class="mock-tag">%s</span>'
-            '<div class="mock-body"><div><p class="mock-title">%s</p><table>%s</table></div>%s</div></div>'
-            % (side, esc(spec[side]), esc(page["title"]), rows, extra))
-
-
-def compare(spec):
-    return ('<figure class="compare"><p class="ask"><span class="label">Request</span><span>%s</span></p>'
-            '<div class="cmp-stage">%s%s<span class="cmp-line" aria-hidden="true"><i></i></span>'
-            '<input type="range" min="0" max="100" value="50" aria-label="%s"></div>'
-            '<figcaption>%s</figcaption></figure>' % (
-                esc(spec["request"]), _page("before", spec), _page("after", spec),
-                esc("Compare: %s, %s" % (spec["before"], spec["after"])), esc(spec["caption"])))

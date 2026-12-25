@@ -1,8 +1,7 @@
 /* Motion for the site, in plain JavaScript. Without this file the page still shows everything.
    1. The dotted figure in the header (ordered dithering on a canvas)
-   2. The before/after slider
-   3. The 3D picture (WebGL and a depth map)
-   4. The light that follows the pointer on cards
+   2. The 3D picture (WebGL and a depth map)
+   3. The light that follows the pointer on cards
    The exploded view, the reveals and the roadmap line are CSS only (style.css). */
 (() => {
   "use strict";
@@ -240,18 +239,7 @@
     label(); mark(); measure(); start();
   }
 
-  /* ---------- 2. Before/after slider ---------- */
-  document.querySelectorAll(".compare").forEach((box) => {
-    const stage = box.querySelector(".cmp-stage"), range = box.querySelector("input");
-    const [before, after] = [...box.querySelectorAll(".mock-tag")].map((e) => e.textContent);
-    const set = () => {
-      stage.style.setProperty("--x", range.value + "%");
-      range.setAttribute("aria-valuetext", range.value > 50 ? before : after);
-    };
-    range.addEventListener("input", set); set();
-  });
-
-  /* ---------- 3. 3D picture ---------- */
+  /* ---------- 2. 3D picture ---------- */
   document.querySelectorAll(".pic[data-depth]").forEach((pic) => {
     if (reduced.matches) return;
     const img = pic.querySelector("img"), depth = new Image();
@@ -316,7 +304,7 @@
     pic.append(canvas);
   }
 
-  /* ---------- 4. Light on cards ---------- */
+  /* ---------- 3. Light on cards ---------- */
   if (matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".project, .course, .skill").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
