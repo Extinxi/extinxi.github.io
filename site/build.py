@@ -179,21 +179,17 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
 
 
-def all_for_project(items, name):
-    """The entries in a site.yaml list whose "project" matches the start of the project's name."""
-    return [m for m in items or []
-            if isinstance(m, dict) and ok(m.get("project")) and name.lower().startswith(str(m["project"]).strip().lower())]
-
-
 def for_project(items, name):
-    return next(iter(all_for_project(items, name)), None)
+    """The entry in a site.yaml list whose "project" matches the start of the project's name."""
+    return next((m for m in items or [] if isinstance(m, dict) and ok(m.get("project"))
+                 and name.lower().startswith(str(m["project"]).strip().lower())), None)
 
 
 def badge_wall(badges, learning):
     """Completed courses as badges that link to their verification page, then the courses still in progress."""
     out = []
     for b in badges:
-        body = ('<div class="pic" data-dots="badge"><img src="assets/%s" width="1056" height="720" alt="Completion badge: %s"></div>'
+        body = ('<div class="pic"><img src="assets/%s" width="1056" height="720" alt="Completion badge: %s"></div>'
                 '<h3>%s</h3>%s<p class="badge-foot">%s<span class="verify">%s</span></p>' % (
                     esc(b["file"]), esc(b["title"]), md(b["title"]),
                     '<p class="about">%s</p>' % md(b["details"]) if ok(b.get("details")) else "",
@@ -234,9 +230,6 @@ def main():
         shutil.copyfile(HERE / f, DIST / f)
     if (HERE / "assets").is_dir():
         shutil.copytree(HERE / "assets", DIST / "assets", dirs_exist_ok=True)
-    images = [m for m in site.get("images") or []
-              if isinstance(m, dict) and ok(m.get("project")) and ok(m.get("file"))
-              and (HERE / "assets" / str(m["file"])).is_file()]
     has_pdf = bool(pdfs)
     if has_pdf:
         shutil.copyfile(pdfs[0], DIST / "cv.pdf")
@@ -256,18 +249,12 @@ def main():
 
     url = cv.get("website") if ok(cv.get("website")) else ""
     url_meta = ('<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (esc(url), esc(url))) if url else ""
-    if url and images:
-        url_meta += '<meta property="og:image" content="%s/assets/%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (
-            esc(url.rstrip("/")), esc(images[0]["file"]))
+    if url and (HERE / "assets/preview.jpg").is_file():  # the picture other sites show with a link to this one
+        url_meta += '<meta property="og:image" content="%s/assets/preview.jpg">\n<meta name="twitter:card" content="summary_large_image">\n' % esc(url.rstrip("/"))
 
-    # Dotted figure in the header, with one link per project
-    hero = [h for h in site.get("hero") or [] if isinstance(h, dict) and ok(h.get("project")) and ok(h.get("shape"))]
-    hero_html = ""
-    if hero:
-        hero_html = (
-            '<div class="figure"><div class="figure-space" aria-hidden="true"></div><nav class="picker" aria-label="Projects">%s'
-            '<button type="button" class="motion" aria-label="Pause motion"><i aria-hidden="true"></i></button></nav></div>'
-            % "".join('<a href="#%s" data-shape="%s">%s</a>' % (slug(h["project"]), esc(h["shape"]), esc(h["project"])) for h in hero))
+    # Bubbles in the header, one for each project
+    hero = [(slug(h["project"]), h["project"], h.get("sign")) for h in site.get("hero") or [] if isinstance(h, dict) and ok(h.get("project"))]
+    hero_html = figures.bubbles(hero) if hero else ""
 
     head = f"""<!DOCTYPE html>
 <html lang="en" data-theme="{esc(theme)}">
@@ -282,11 +269,11 @@ def main():
 {url_meta}<meta name="color-scheme" content="dark">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
 <script src="alive.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{figures.DEFS}
 <div class="wrap">
 <header class="top">
 <div class="intro">
@@ -326,13 +313,9 @@ def main():
                     '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
                     for k, h in enumerate(hl))
             shot = ""
-            for m in all_for_project(images, main_n):  # a project can have several pictures
-                cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
-                shot += '<figure class="shot"><div class="pic" data-dots="scene"><img src="assets/%s" alt="%s"></div>%s</figure>' % (
-                    esc(m["file"]), esc(m.get("alt") or ""), cap)
             m = for_project(site.get("exploded"), main_n)
             if m:
-                shot += figures.exploded(m)
+                shot = figures.exploded(m)
             cur = ""
             for n in now_items:
                 if str(n["title"]).strip().lower() in main_n.lower():

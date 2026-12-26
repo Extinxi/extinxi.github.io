@@ -1,24 +1,6 @@
 # Website-only parts (not on the 1-page PDF). Update "now" whenever focus changes.
 theme: mono
 now: []
-# Pictures for project cards. "project" must match the start of the name in cv.yaml.
-images:
-  - project: VESTIGIUM
-    file: vestigium-universe.jpg
-    alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
-    caption: The Universe plugin, where every note is a star
-  - project: Corvigilium
-    file: corvigilium-dashboard.jpg
-    alt: "Corvigilium's dashboard: a large logo made of white dots above a floor of dots, with four subjects as dotted symbols in front"
-    caption: The dashboard, here with the invented example. The logo moves when it listens and speaks
-  - project: Web browser
-    file: spatium-for-zen.jpg
-    alt: "The start page in the style Spatium for Zen: planets, clock, names and a galaxy, all made of white dots. One planet has turned into a symbol"
-    caption: Spatium for Zen, the new style. Point at a planet and its dots become a symbol
-  - project: Web browser
-    file: spatium-start-page.jpg
-    alt: "The start page in the style Spatium Classic in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
-    caption: Spatium Classic, the first style. In both, click a planet to fly to it, and its links become moons
 # The website shows this instead of the Education section, which is only in the PDF.
 # Status: done, now, next, planned or goal. Only "now" is highlighted.
 roadmap_title: Education roadmap
@@ -41,12 +23,11 @@ roadmap:
     status: planned
   - step: "Target jobs: AI engineer first, then forward deployed engineer or design engineer"
     status: goal
-# The dotted figure at the top changes between these. Shapes are drawn in site/alive.js.
+# The bubbles at the top. "sign" is a drawing in site/figures.py.
 hero:
-  - project: VESTIGIUM
-    shape: galaxy
-  - project: Web browser
-    shape: planet
+  - {project: VESTIGIUM, sign: vaults}
+  - {project: Corvigilium, sign: eye}
+  - {project: Web browser, sign: planet}
 # Exploded view on a project card, listed from top to bottom. "tile" is the number of the matching box.
 exploded:
   - project: VESTIGIUM
@@ -58,6 +39,22 @@ exploded:
       - {label: Model routing, symbol: routing, tile: 1}
       - {label: Python tools, symbol: tools, tile: 4}
       - {label: Linked vaults as memory, symbol: vaults}
+  - project: Corvigilium
+    caption: Corvigilium taken apart
+    parts:
+      - {label: Dashboard and universe, symbol: eye, tile: 3}
+      - {label: Speech in and out, symbol: voice}
+      - {label: Answers in three steps, symbol: steps, tile: 1}
+      - {label: Guard for the agents, symbol: shield, tile: 2}
+      - {label: Notes and calendar, symbol: calendar}
+  - project: Web browser
+    caption: The browser theme taken apart
+    parts:
+      - {label: A planet for every folder, symbol: planet, tile: 1}
+      - {label: Clock and search, symbol: search}
+      - {label: Menus and symbols, symbol: menu}
+      - {label: Automated tests, symbol: tested, tile: 2}
+      - {label: Installer, symbol: install, tile: 3}
 # Completed courses. The website shows these and "learning" instead of the course list in cv.yaml, which is for the PDF.
 # The picture is the badge itself (from the downloaded PDF), and "verify" is the link printed under it.
 badges:

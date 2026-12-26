@@ -40,7 +40,7 @@ cv:
           - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
       - name: Corvigilium, a personal assistant for Windows
         date: 2026-12
-        summary: "An app for my own PC that I talk or write to. It knows my projects and notes, keeps a calendar, steers programs and gives jobs to AI agents. Still being built. The code is public with invented examples: [github.com/Extinxi/corvigilium-skeleton](https://github.com/Extinxi/corvigilium-skeleton)"
+        summary: "An app for my own PC that I talk or write to. It knows my projects and notes, keeps a calendar, steers programs and gives jobs to AI agents. Still being built. The code is public with invented examples: [github.com/Extinxi/corvigilium-open](https://github.com/Extinxi/corvigilium-open)"
         highlights:
           - Fixed commands answer first, then a local model, then Claude if I choose it. Speech is heard and spoken on the PC itself
           - A guard written in code, not a model, decides what an agent may do, and agents' programs run in a closed box
