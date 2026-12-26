@@ -56,26 +56,6 @@
       };
     },
 
-    // Revocamen's raven, with a light that sweeps backwards, like an undo.
-    raven() {
-      const path = new Path2D("M52 214 C104 160 158 138 206 122 C236 88 274 74 312 78 C408 88 470 170 466 268 C462 372 380 446 268 446 C190 446 120 436 34 448 C130 392 268 372 270 278 C271 236 238 206 196 204 C148 202 100 206 52 214 Z M269 158 a17 17 0 1 0 -34 0 a17 17 0 1 0 34 0 Z");
-      let mask, size = 0;
-      return (n, t, lum, ink) => {
-        if (size !== n) {
-          const c = document.createElement("canvas"); c.width = c.height = size = n;
-          const g = c.getContext("2d", { willReadFrequently: true });
-          g.scale(n / 512, n / 512); g.fill(path, "evenodd");
-          mask = g.getImageData(0, 0, n, n).data;
-        }
-        for (let y = 0, k = 0; y < n; y++) for (let x = 0; x < n; x++, k++) {
-          const a = mask[k * 4 + 3] / 255;
-          if (a < .3) continue;
-          const u = x / n, v = y / n, wave = .5 + .5 * Math.cos((u * .9 + v * .5) * 7 + t * .9);
-          lum[k] = a * (.2 + .22 * (1 - v) + .62 * wave * wave); ink[k] = .5 + .5 * wave;
-        }
-      };
-    },
-
     // Spatium: a turning planet with rings.
     planet() {
       const R = .54, tilt = -.42, ct = Math.cos(tilt), st = Math.sin(tilt);
