@@ -38,11 +38,18 @@ cv:
           - Written approval rules for what an agent may do alone and what always needs human approval
           - Python tools for context packs, link checks, review scoring and note transfer, covered by tests
           - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
+      - name: Corvigilium, a personal assistant for Windows
+        date: 2026-12
+        summary: "An app for my own PC that I talk or write to. It knows my projects and notes, keeps a calendar, steers programs and gives jobs to AI agents. Still being built. The code is public with invented examples: [github.com/Extinxi/corvigilium-skeleton](https://github.com/Extinxi/corvigilium-skeleton)"
+        highlights:
+          - Fixed commands answer first, then a local model, then Claude if I choose it. Speech is heard and spoken on the PC itself
+          - A guard written in code, not a model, decides what an agent may do, and agents' programs run in a closed box
+          - A 3D dashboard and universe in Three.js, where projects are planets made of dots. 19 test files in Python
       - name: Web browser, a space theme for Zen Browser in two styles
         date: 2026-12
-        summary: "A black theme with a 3D start page where every folder of links is a planet. Choose between two styles: Spatium for Zen, made of dots, and Spatium Classic. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
+        summary: "A black theme for the whole browser, with a 3D start page where every folder of links is a planet. Two styles: Spatium for Zen, where everything down to the menus is made of dots, and Spatium Classic. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
         highlights:
-          - A 3D scene in WebGL shaders and plain JavaScript, where planets turn, cast shadows and grow as they come near
+          - A 3D scene in WebGL shaders and plain JavaScript, where planets turn into symbols and dots make way for the pointer
           - Automated tests in a real Zen Browser check clicks, motion, readable text and seven window shapes
           - Python installer with a preview, a backup of the old theme and a clean removal
     Courses and Certificates:

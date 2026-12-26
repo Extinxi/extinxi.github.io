@@ -7,10 +7,14 @@ images:
     file: vestigium-universe.jpg
     alt: "The VESTIGIUM Universe plugin: a vault's notes shown as stars that form a V-shaped galaxy"
     caption: The Universe plugin, where every note is a star
+  - project: Corvigilium
+    file: corvigilium-dashboard.jpg
+    alt: "Corvigilium's dashboard: a large logo made of white dots above a floor of dots, with four subjects as dotted symbols in front"
+    caption: The dashboard, here with the invented example. The logo moves when it listens and speaks
   - project: Web browser
     file: spatium-for-zen.jpg
-    alt: "The start page in the style Spatium for Zen: nine planets made of evenly spread white dots circle a clock and a search bar"
-    caption: Spatium for Zen, the new style. Every planet is a ball of dots that turns
+    alt: "The start page in the style Spatium for Zen: planets, clock, names and a galaxy, all made of white dots. One planet has turned into a symbol"
+    caption: Spatium for Zen, the new style. Point at a planet and its dots become a symbol
   - project: Web browser
     file: spatium-start-page.jpg
     alt: "The start page in the style Spatium Classic in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
