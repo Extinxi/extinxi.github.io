@@ -11,10 +11,14 @@ images:
     file: revocamen-task.jpg
     alt: "Revocamen showing the file changes from one AI task and which of them weren't asked for"
     caption: One task in Revocamen's window, with example data
-  - project: Spatium
+  - project: Web browser
+    file: spatium-for-zen.jpg
+    alt: "The start page in the style Spatium for Zen: nine planets made of evenly spread white dots circle a clock and a search bar"
+    caption: Spatium for Zen, the new style. Every planet is a ball of dots that turns
+  - project: Web browser
     file: spatium-start-page.jpg
-    alt: "The Spatium start page in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
-    caption: The start page with example folders. Click a planet to fly to it, and its links become moons
+    alt: "The start page in the style Spatium Classic in Zen Browser: nine planets, near ones large and far ones small, circle a clock and a search bar"
+    caption: Spatium Classic, the first style. In both, click a planet to fly to it, and its links become moons
 # The website shows this instead of the Education section, which is only in the PDF.
 # Status: done, now, next, planned or goal. Only "now" is highlighted.
 roadmap_title: Education roadmap
@@ -43,7 +47,7 @@ hero:
     shape: galaxy
   - project: Revocamen
     shape: raven
-  - project: Spatium
+  - project: Web browser
     shape: planet
 # Exploded view on a project card, listed from top to bottom. "tile" is the number of the matching box.
 exploded:

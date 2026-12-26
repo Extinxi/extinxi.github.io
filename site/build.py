@@ -179,12 +179,14 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
 
 
+def all_for_project(items, name):
+    """The entries in a site.yaml list whose "project" matches the start of the project's name."""
+    return [m for m in items or []
+            if isinstance(m, dict) and ok(m.get("project")) and name.lower().startswith(str(m["project"]).strip().lower())]
+
+
 def for_project(items, name):
-    """The entry in a site.yaml list whose "project" matches the start of the project's name."""
-    for m in items or []:
-        if isinstance(m, dict) and ok(m.get("project")) and name.lower().startswith(str(m["project"]).strip().lower()):
-            return m
-    return None
+    return next(iter(all_for_project(items, name)), None)
 
 
 def badge_wall(badges, learning):
@@ -324,10 +326,9 @@ def main():
                     '<li class="tile"><span class="idx" aria-hidden="true">%02d</span><p>%s</p></li>' % (k + 1, mdt(h))
                     for k, h in enumerate(hl))
             shot = ""
-            m = for_project(images, main_n)
-            if m:
+            for m in all_for_project(images, main_n):  # a project can have several pictures
                 cap = '<figcaption>%s</figcaption>' % esc(m["caption"]) if ok(m.get("caption")) else ""
-                shot = '<figure class="shot"><div class="pic" data-dots="scene"><img src="assets/%s" alt="%s"></div>%s</figure>' % (
+                shot += '<figure class="shot"><div class="pic" data-dots="scene"><img src="assets/%s" alt="%s"></div>%s</figure>' % (
                     esc(m["file"]), esc(m.get("alt") or ""), cap)
             m = for_project(site.get("exploded"), main_n)
             if m:
