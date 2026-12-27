@@ -45,9 +45,9 @@ cv:
           - Search, memory and a daily overview in one program, tested on Windows, macOS and Linux
       - name: Spatium, a space theme for Zen Browser
         date: 2026-12
-        summary: "A black theme for the whole browser, made of dots, with a 3D start page where every folder of links is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
+        summary: "A black theme for the whole browser, smooth and round, with a 3D start page where every folder of links is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
         highlights:
-          - A 3D scene in WebGL shaders and plain JavaScript that can be turned and flown through, where dots make way for the pointer
+          - A 3D scene in WebGL shaders and plain JavaScript that can be turned and flown through, with glass planets drawn pixel by pixel on the graphics card
           - Automated tests in a real Zen Browser check clicks, motion, readable text and seven window shapes
           - Python installer with a preview, a backup of the old theme and a clean removal
     Courses and Certificates:
