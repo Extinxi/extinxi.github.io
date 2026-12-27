@@ -25,20 +25,11 @@ roadmap:
     status: goal
 # The bubbles at the top. "sign" is a drawing in site/figures.py.
 hero:
-  - {project: VESTIGIUM, sign: vaults}
   - {project: Corvigilium, sign: eye}
-  - {project: Web browser, sign: planet}
+  - {project: Vestigium, sign: vaults}
+  - {project: Spatium, sign: planet}
 # Exploded view on a project card, listed from top to bottom. "tile" is the number of the matching box.
 exploded:
-  - project: VESTIGIUM
-    caption: VESTIGIUM taken apart. The numbers match the boxes below
-    parts:
-      - {label: Universe plugin, symbol: galaxy, tile: 5}
-      - {label: Approval rules, symbol: rules, tile: 3}
-      - {label: Agents and skills, symbol: agents, tile: 2}
-      - {label: Model routing, symbol: routing, tile: 1}
-      - {label: Python tools, symbol: tools, tile: 4}
-      - {label: Linked vaults as memory, symbol: vaults}
   - project: Corvigilium
     caption: Corvigilium taken apart
     parts:
@@ -47,8 +38,16 @@ exploded:
       - {label: Requests in free words, symbol: steps, tile: 1}
       - {label: Guard for the agents, symbol: shield, tile: 2}
       - {label: Notes and calendar, symbol: calendar}
-  - project: Web browser
-    caption: The browser theme taken apart
+  - project: Vestigium
+    caption: Vestigium taken apart. The numbers match the boxes below
+    parts:
+      - {label: Galaxy of the notes, symbol: galaxy}
+      - {label: Guard in code, symbol: rules, tile: 2}
+      - {label: Skills and helpers, symbol: agents, tile: 1}
+      - {label: Search and daily overview, symbol: tools, tile: 3}
+      - {label: A vault of plain notes, symbol: vaults}
+  - project: Spatium
+    caption: Spatium taken apart
     parts:
       - {label: A planet for every folder, symbol: planet, tile: 1}
       - {label: Clock and search, symbol: search}

@@ -15,7 +15,7 @@ cv:
       username: Extinxi
   sections:
     Profile:
-      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I designed VESTIGIUM, a multi-agent system that gives AI assistants long-term memory, routes work between models to keep costs down, and has reviewer agents for high-stakes work."
+      - "Information technology student aiming for AI engineering: building practical AI systems on top of large language models. I built Corvigilium, a personal assistant that understands free speech, remembers, and hands work to agents behind a guard written in code, and Vestigium, the smaller version of it for Claude and Codex."
     Skills:
       - label: AI engineering
         details: "LLM orchestration, multi-agent design, model routing for cost control, prompt engineering, Claude API, tool use, agent loops, context management, subagents, skills and hooks, MCP, Claude Code, Codex; RAG, evaluation and building MCP servers *(in progress)*"
@@ -28,28 +28,26 @@ cv:
       - label: Languages
         details: Norwegian (native), English (fluent)
     Projects:
-      - name: VESTIGIUM, a multi-agent AI system
-        start_date: 2026-11
-        end_date: 2026-12
-        summary: "A ready-made AI workspace where linked Obsidian vaults act as long-term memory for Claude and Codex agents. Public since December 2026 and free to use with your own vaults: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)"
-        highlights:
-          - Model routing that gives large, separate pieces of work to lighter models, while the main model plans, reviews and does the rest
-          - Plugin with 12 specialist agents and 23 skills for research, planning, review, memory and security checks, also shipped as four standalone skill packs
-          - Written approval rules for what an agent may do alone and what always needs human approval
-          - Python tools for context packs, link checks, review scoring and note transfer, covered by tests
-          - Custom Obsidian plugin in JavaScript (VESTIGIUM Universe) that shows each vault as an interactive galaxy
       - name: Corvigilium, a personal assistant for Windows
         date: 2026-12
-        summary: "An app for my own PC that I talk or write to. It knows my projects and notes, keeps a calendar, steers programs and gives jobs to AI agents. Still being built. The code is public with invented examples: [github.com/Extinxi/corvigilium-open](https://github.com/Extinxi/corvigilium-open)"
+        summary: "An app for my own PC that I talk or write to. It knows my projects and notes, keeps a calendar, steers programs and gives jobs to AI agents. The code is public with invented examples: [github.com/Extinxi/corvigilium-open](https://github.com/Extinxi/corvigilium-open)"
         highlights:
           - A local language model does requests in free words, and code checks each result. 38 of 40 test tasks right
           - Reads the screen, uses mouse and keyboard when told to, and gives larger work to agents behind a guard written in code
           - Voice, search by meaning, and a 3D universe of projects in Three.js. More than 500 automated tests in Python
-      - name: Web browser, a space theme for Zen Browser in two styles
-        date: 2026-12
-        summary: "A black theme for the whole browser, with a 3D start page where every folder of links is a planet. Two styles: Spatium for Zen, where everything down to the menus is made of dots, and Spatium Classic. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
+      - name: Vestigium, a second brain for Claude and Codex
+        start_date: 2026-11
+        end_date: 2026-12
+        summary: "A plugin, and the early, small version of Corvigilium. It makes a vault of plain notes, answers from them and saves what should be known next time: [github.com/Extinxi/vestigium](https://github.com/Extinxi/vestigium)"
         highlights:
-          - A 3D scene in WebGL shaders and plain JavaScript, where planets turn into symbols and dots make way for the pointer
+          - Eight skills and four helper agents, with a rule for when helpers on cheaper models are worth it
+          - A guard in Python that stops secrets and private notes, and asks before anything is deleted for good or made public
+          - Search, memory and a daily overview in one program, tested on Windows, macOS and Linux
+      - name: Spatium, a space theme for Zen Browser
+        date: 2026-12
+        summary: "A black theme for the whole browser, made of dots, with a 3D start page where every folder of links is a planet. Source-available and free for personal use: [github.com/Extinxi/spatium-zen](https://github.com/Extinxi/spatium-zen)"
+        highlights:
+          - A 3D scene in WebGL shaders and plain JavaScript that can be turned and flown through, where dots make way for the pointer
           - Automated tests in a real Zen Browser check clicks, motion, readable text and seven window shapes
           - Python installer with a preview, a backup of the old theme and a clean removal
     Courses and Certificates:
