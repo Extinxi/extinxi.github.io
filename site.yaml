@@ -44,7 +44,7 @@ exploded:
     parts:
       - {label: Dashboard and universe, symbol: eye, tile: 3}
       - {label: Speech in and out, symbol: voice}
-      - {label: Answers in three steps, symbol: steps, tile: 1}
+      - {label: Requests in free words, symbol: steps, tile: 1}
       - {label: Guard for the agents, symbol: shield, tile: 2}
       - {label: Notes and calendar, symbol: calendar}
   - project: Web browser
