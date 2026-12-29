@@ -55,7 +55,7 @@ cv:
         summary: "Clear glass menus, smaller items and a calm screen that still feels like Minecraft. A resource pack and a small mod, made for OneClient, with a full guide: [github.com/Extinxi/vitrum](https://github.com/Extinxi/vitrum)"
         highlights:
           - Python code reads the game's own menus and draws every pane, line and button in the right place
-          - A Fabric mod in Java makes the menus smaller, shows the armour you wear and gives the game a simple F3 page
+          - A Fabric mod in Java makes the menus smaller, shows the armour you wear and gives the whole game one smooth font, a calmer chat and a simple F3 page
           - 17 menus opened in the game and checked in full-size pictures. It changes only the look and gives no advantage
     Courses and Certificates:
       # The website shows the badges and courses from site.yaml instead. Keep both in step.
