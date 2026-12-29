@@ -185,7 +185,7 @@ p { margin: 0; }
 .step-now p { color: var(--text); }
 .step-now .details { color: var(--muted); font-size: .95rem; }
 
-/* Header: three bubbles, one for each project */
+/* Header: four bubbles, one for each project */
 body { overflow-x: clip; }
 .top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: var(--s6); min-height: min(38rem, calc(100svh - 9rem)); }
 .bubbles { position: relative; height: 27rem; }
@@ -197,9 +197,10 @@ body { overflow-x: clip; }
 }
 .bubble svg { width: 58%; height: auto; overflow: visible; } .bubble span { font-size: .92rem; color: var(--muted); transition: color .3s; }
 .bubble:hover { scale: 1.05; border-color: #6b6b72; } .bubble:hover span { color: var(--text); }
-.bubble:nth-child(1) { width: 14.5rem; height: 14.5rem; left: 0; top: 1.5rem; }
-.bubble:nth-child(2) { width: 12rem; height: 12rem; right: 0; top: 0; animation-duration: 11s; animation-delay: -4s; }
-.bubble:nth-child(3) { width: 13rem; height: 13rem; right: 2.5rem; bottom: 0; animation-duration: 10s; animation-delay: -7s; }
+.bubble:nth-child(1) { width: 14rem; height: 14rem; left: 0; top: 0; }
+.bubble:nth-child(2) { width: 11.5rem; height: 11.5rem; right: 0; top: 1rem; animation-duration: 11s; animation-delay: -4s; }
+.bubble:nth-child(3) { width: 12.5rem; height: 12.5rem; right: .5rem; bottom: 0; animation-duration: 10s; animation-delay: -7s; }
+.bubble:nth-child(4) { width: 11.5rem; height: 11.5rem; left: 1rem; bottom: 0; animation-duration: 12s; animation-delay: -2s; }
 @keyframes float { from { translate: 0 -7px; } to { translate: 0 9px; } }
 .project { scroll-margin-top: var(--s5); }
 
@@ -268,7 +269,7 @@ footer { margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid va
   .links a { min-height: 2.75rem; }
   .top { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s5); }
   .bubbles { height: 19rem; width: min(100%, 22rem); margin: 0 auto; }
-  .bubble:nth-child(1) { width: 10.5rem; height: 10.5rem; } .bubble:nth-child(2) { width: 8.5rem; height: 8.5rem; } .bubble:nth-child(3) { width: 9rem; height: 9rem; right: 1.5rem; }
+  .bubble:nth-child(1) { width: 10rem; height: 10rem; } .bubble:nth-child(2) { width: 8.25rem; height: 8.25rem; } .bubble:nth-child(3) { width: 8.75rem; height: 8.75rem; right: .5rem; } .bubble:nth-child(4) { width: 8.25rem; height: 8.25rem; left: .75rem; }
   .bubble span { font-size: .8rem; }
   .ex-stage { height: calc(4.6rem + var(--n, 6) * 3.4rem); }
   .ex-stage svg { left: -.75rem; transform: none; height: 82%; top: 9%; }

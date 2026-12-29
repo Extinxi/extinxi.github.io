@@ -50,6 +50,13 @@ cv:
           - A 3D scene in WebGL shaders and plain JavaScript that can be turned and flown through, with glass planets drawn pixel by pixel on the graphics card
           - Automated tests in a real Zen Browser check clicks, motion, readable text and seven window shapes
           - Python installer with a preview, a backup of the old theme and a clean removal
+      - name: Vitrum, a new look for Minecraft
+        date: 2026-12
+        summary: "Clear glass menus, smaller items and a calm screen that still feels like Minecraft. A resource pack and a small mod, made for OneClient, with a full guide: [github.com/Extinxi/vitrum](https://github.com/Extinxi/vitrum)"
+        highlights:
+          - Python code reads the game's own menus and draws every pane, line and button in the right place
+          - A Fabric mod in Java makes the menus smaller, shows the armour you wear and gives the game a simple F3 page
+          - 17 menus opened in the game and checked in full-size pictures. It changes only the look and gives no advantage
     Courses and Certificates:
       # The website shows the badges and courses from site.yaml instead. Keep both in step.
       - label: Claude Academy, completed December 2026
@@ -69,8 +76,8 @@ design:
   theme: engineeringresumes
   page:
     size: a4
-    top_margin: 1.2cm
-    bottom_margin: 1.2cm
+    top_margin: 1cm
+    bottom_margin: 1cm
     left_margin: 1.7cm
     right_margin: 1.7cm
   header:
@@ -78,13 +85,13 @@ design:
     space_below_headline: 0.4cm
     space_below_connections: 0.4cm
   sections:
-    space_between_regular_entries: 0.3cm
+    space_between_regular_entries: 0.22cm
   section_titles:
     space_above: 0.4cm
     space_below: 0.2cm
   typography:
     font_size:
-      body: 9.5pt
+      body: 9.3pt
   entries:
     date_and_location_width: 3.4cm
     highlights:

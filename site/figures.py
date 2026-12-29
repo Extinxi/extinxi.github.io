@@ -67,6 +67,10 @@ def _glyph(name):
         return _box(-62, -20, 124, 40, 20) + _dot(-40, 0, 7) + _path("M-22 0H26")
     if name == "menu":
         return _box(-52, -54, 104, 32, 13, "ink") + _box(-52, -14, 104, 28, 13, "ink-soft") + _box(-52, 22, 104, 28, 13, "ink-soft")
+    if name == "pane":  # a glass menu with places for items
+        return _box(-56, -56, 112, 112, 26) + _path("M-56 8H56") + "".join(_box(x, 24, 18, 18, 6, "ink-soft") for x in (-38, -9, 20)) + _box(-38, -38, 32, 32, 10, "ink") + _path("M10 -22H36")
+    if name == "heart":
+        return _path("M0 50C-34 24 -56 4 -56 -20C-56 -40 -42 -50 -28 -50C-14 -50 -4 -42 0 -32C4 -42 14 -50 28 -50C42 -50 56 -40 56 -20C56 4 34 24 0 50Z", "ink")
     if name == "tested":
         return '<circle class="stroke" cx="0" cy="0" r="50"/>' + _line((-24, 2), (-6, 20), (26, -18))
     if name == "install":
@@ -104,6 +108,7 @@ SIGNS = {
     "vaults": '<g fill="none" stroke="#8d8d95" stroke-width="5" stroke-linecap="round"><path d="M-38 -34L-19 4L0 40L19 4L38 -34"/></g><g fill="url(#ball)"><circle cx="-38" cy="-34" r="14"/><circle cx="38" cy="-34" r="14"/><circle cx="-19" cy="4" r="10"/><circle cx="19" cy="4" r="10"/><circle cx="0" cy="40" r="16"/></g>',
     "eye": '<g transform="translate(-57 -57) scale(.225)" fill="url(#ball2)">%s</g>' % EYE.replace('class="ink" ', ""),
     "planet": '<g transform="rotate(-22)"><path d="M-62 0A62 17 0 0 1 62 0" fill="none" stroke="#77777f" stroke-width="7"/><circle r="36" fill="url(#ball)"/><path d="M-62 0A62 17 0 0 0 62 0" fill="none" stroke="#d9d9de" stroke-width="7" stroke-linecap="round"/></g>',
+    "pane": '<rect x="-42" y="-42" width="84" height="84" rx="22" fill="url(#ball2)" fill-opacity=".22" stroke="#d9d9de" stroke-width="5"/><path d="M-42 14H42" stroke="#8d8d95" stroke-width="4"/><path d="M-24 -4L4 -28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M-4 0L20 -20" stroke="#c9c9cf" stroke-width="5" stroke-linecap="round"/>',
 }
 DEFS = ('<svg class="defs" width="0" height="0" aria-hidden="true"><defs>'
         '<radialGradient id="ball" cx=".32" cy=".26" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9c9cf"/><stop offset="1" stop-color="#5a5a62"/></radialGradient>'

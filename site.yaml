@@ -28,6 +28,7 @@ hero:
   - {project: Corvigilium, sign: eye}
   - {project: Vestigium, sign: vaults}
   - {project: Spatium, sign: planet}
+  - {project: Vitrum, sign: pane}
 # Exploded view on a project card, listed from top to bottom. "tile" is the number of the matching box.
 exploded:
   - project: Corvigilium
@@ -54,6 +55,13 @@ exploded:
       - {label: Menus and symbols, symbol: menu}
       - {label: Automated tests, symbol: tested, tile: 2}
       - {label: Installer, symbol: install, tile: 3}
+  - project: Vitrum
+    caption: Vitrum taken apart
+    parts:
+      - {label: Clear glass menus, symbol: pane, tile: 1}
+      - {label: "Hearts, armour and XP bar", symbol: heart}
+      - {label: A simple F3 page, symbol: menu, tile: 2}
+      - {label: Tested in the game, symbol: tested, tile: 3}
 # Completed courses. The website shows these and "learning" instead of the course list in cv.yaml, which is for the PDF.
 # The picture is the badge itself (from the downloaded PDF), and "verify" is the link printed under it.
 badges:
